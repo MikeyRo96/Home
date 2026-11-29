@@ -4,6 +4,7 @@
 
 | # | Fișier | Ce e | Mărime |
 |---|---|---|---|
+**000** | **`GRUPURI-SI-CE-NU-SE-SPUNE.md`** | 🔒 **fără verdict.** Grupuri private + ce se spune doar anonim. Contradicțiile, puse față în față | 26 KB |
 **00** | **`TOT-DE-PE-INTERNET.md`** | ⭐⭐ **TOT.** Tabel ultra pe 12 categorii + lifehack-uri + toate grupurile cu link + canale + capcane | 30 KB |
 **0** | **`TABEL-MARE.md`** | ⭐ **TOT pe scurt.** 25 secțiuni, fiecare cu verdict și sursă: titlu, thumbnail, tags, capitole, lungime, bifa, ștergere, Shorts, mituri | 15 KB |
 **1** | **`PLAN-CANAL-NOU.md`** | ⭐ **ce aș testa.** 90 de zile, ordinea testelor, toate grupurile cu link | 17 KB |
