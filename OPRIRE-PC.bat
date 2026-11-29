@@ -136,7 +136,7 @@ param(
     [switch]$Test
 )
 
-$cfgVersiune = 'v16'
+$cfgVersiune = 'v17'
 $ErrorActionPreference = 'SilentlyContinue'
 
 $cfgTask     = 'OprirePC-Nou'
@@ -527,6 +527,16 @@ if ($Install) {
         Pas ('somnul era la {0} min - l-am oprit, altfel dormea inainte sa apuc' -f [int]$calcStea)
         $calcSomn = 'somn oprit de mine'
     }
+    # WAKE TIMERS: fara asta, -WakeToRun e ignorat de Windows si un PC adormit
+    # ramane adormit la nesfarsit. Il activez pe ambele surse.
+    try {
+        & powercfg.exe /setacvalueindex SCHEME_CURRENT SUB_SLEEP RTCWAKE 1 2>$null
+        & powercfg.exe /setdcvalueindex SCHEME_CURRENT SUB_SLEEP RTCWAKE 1 2>$null
+        & powercfg.exe /setactive SCHEME_CURRENT 2>$null
+        Pas 'ok  (ceasul de trezire activat - PC-ul adormit va fi trezit)'
+    } catch {
+        Pas 'nu am putut activa ceasul de trezire'
+    }
 
     Zice '   5/5  verific ca merge'
     $calcStare = Get-ScheduledTask -TaskName $cfgTask -ErrorAction SilentlyContinue
@@ -649,6 +659,12 @@ if ($Ajutor) {
     Zice '  4. CELE 20 DE SECUNDE.'
     Zice '     La fiecare jumatate de secunda se uita daca ai atins ceva.'
     Zice '     Ai atins -> anuleaza. Chiar si in ultima secunda.'
+    Zice ''
+    Zice '  4b. DACA PC-UL ADOARME SINGUR.'
+    Zice '     - daca apesi tu Start > Sleep: task-ul il TREZESTE si il OPREste.'
+    Zice '       (am activat ceasul de trezire in Windows - altfel era ignorat)'
+    Zice '     - daca doar se stinge ecranul: nimic special, task-ul ruleaza normal.'
+    Zice '     - daca ai oprit hibernarea (o opresc eu la instalare): nu poate hiberna.'
     Zice ''
     Zice '  5. UPGRADE DE LA ORICE VERSIUNE VECHE.'
     Zice '     Nu trebuie sa scoti nimic intai. Il rulezi peste.'
