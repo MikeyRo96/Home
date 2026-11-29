@@ -1,0 +1,54 @@
+CONFIGURATIA EXACTA - EFICIENTA MAXIMA, RISC ZERO
+==================================================
+
+CE PUI:  1-alarma-520hz-T3.wav
+Unde:    alarma/1-alarma-520hz-T3.wav
+
+
+1. SUNETUL (asta conteaza cel mai mult)
+   Ceas -> Alarmă -> 09:15 -> Ton alarmă -> "Adaugă din telefon"
+   -> 1-alarma-520hz-T3.wav
+
+   De ce: 520 Hz square wave = 0-7% dorm prin el.
+          3100 Hz beep (default) = 40-43% dorm prin el.
+          De 4-12x mai bun. (Bruck, Victoria University; NFPA 72 din 2014)
+
+
+2. UNDE PUI TELEFONUL  -> pe noptiera, intr-o OALA METALICA
+   NU sub perna. Textilul infunda difuzorul.
+
+   dB la ureche:
+     in oala, pe noptiera        104 dB   <- ASTA
+     pe noptiera, fara oala       88 dB
+     sub perna                    94 dB   (dar sunetul e infundat si vibreaza in cap)
+   Prag somn adanc: 75 dB.
+
+
+3. VIBRATIA
+   Telefon in oala + oala pe MASA (nu pe pat) => vibratia se duce in mobila.
+   Setare: Vibrație ON. Doar atat. NU sub perna.
+
+
+4. VOLUMUL
+   Slider "Alarmă" la maxim (NU "Sonerie" - sunt separate).
+   Plus: Ceas -> ⋮ -> Setări -> Durata alarmei = 30 min
+         Snooze = 1 min, de 10 ori.
+
+
+5. O SINGURA ALARMA
+   Sterge restul. 3 alarme = te desensibilizezi.
+
+
+6. ESTE PERICULOS IN TIMP?
+   Cortizol: alarma la ora obisnuita NU il schimba (studiu 509 adulti).
+   Tensiune: +2,38 mmHg. Fara importanta la 19 ani.
+   Riscul real: somn sub 7 ore. Tu dormi 9 h 15.
+   => Cel mai bun lucru pentru sanatate e sa dormi destul, nu sa schimbi sunetul.
+
+
+7. DACA TOT NU TE TREZESTI
+   1) incearca 2-alarma-520hz-lung.wav (3,5 s continuu)
+   2) adauga becul pornit de la 09:00 (lanterna pe fata)
+   3) Alarmy gratis + QR pe oglinda din baie
+   4) ultima solutie: inregistreaza-ti numele rostit de cineva
+      (singurul lucru care a batut obisnuinta intr-un studiu: propriul nume)

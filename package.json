@@ -1,0 +1,15 @@
+{
+  "name": "home-agent-rules",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Caveman skill set (vendored) plus the operating rules that route to it",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check-skills.mjs",
+    "check": "npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,62 @@
+SUNET DE ALARMA 520 Hz - cel mai eficient dovedit
+=================================================
+
+CE FACI (5 pasi, 5 minute, 0 lei)
+
+1. Descarci fisierul:  1-alarma-520hz-T3.wav
+2. My Files -> memorie interna -> creeaza folderul  Alarms
+3. Muti fisierul in  Alarms
+4. Ceas -> Alarmă -> + -> 09:15
+   -> Ton alarmă -> derulezi JOS -> "Adaugă din telefon"
+   -> alegi  1-alarma-520hz-T3.wav  -> OK
+5. Volum ALARMĂ maxim (slider separat de sonerie!) + Vibrație ON
+
+TEST ACUM: alarma la +2 min, telefonul in oala metalica, iesi din camera.
+
+
+CE FISIERE SUNT
+---------------
+  1-alarma-520hz-T3.wav             18 s  - STANDARDUL. Incepe cu asta.
+  2-alarma-520hz-lung.wav           16 s  - 3,5 s continuu, mai agresiv
+  3-alarma-400hz-T3.wav             18 s  - 400 Hz, varianta
+  4-alarma-discreta-1000-1400hz.wav 29 s  - "tiuit vechi": se aude mai putin in camera vecina
+
+
+CE FACE FIECARE - la ce te astepti
+----------------------------------
+520 Hz  = trezire maxima. Bruck: 0-7% dorm prin el vs 40-43% la beep.
+          Dar 520 Hz e sunet GRAV => trece prin pereti. Se aude in casa.
+
+1000-1400 Hz = trezire buna, dar mai putin agresiva. Frecventa mai inalta
+          => slabita mai repede de perete. Varianta daca te deranjeaza ai tai.
+
+NU EXISTA sunet care sa te trezeasca pe tine si sa fie INAUDIBIL la altii.
+Nu e o limitare de software - asa merge sunetul prin aer.
+
+
+CAT SE AUDE - calcul fizic (82 dB la 1 m, scadere cu patratul distantei)
+-----------------------------------------------------------------------
+  la urechea ta (30 cm, sub perna)      92 dB   ca o motocicleta
+  in camera, la 3 m                     72 dB   ca un aspirator
+  camera vecina, perete subtire         42 dB   ca o biblioteca
+  camera vecina, caramida 25 cm         32 dB   soapta
+  camera vecina, zid gros                22 dB   foarte liniste noaptea
+  vecinul, 10 m + 2 pereti                0 dB   nu se aude
+
+  => prin zid de caramida de 25 cm ajunge cat o SOAPTA. Nu deranjeaza.
+
+
+DACA TOT NU TE TREZESTI
+-----------------------
+  - telefonul IN OALA de inox, difuzorul in jos   (+12 dB)
+  - oala SUB PERNA, langa cap                     (+8 dB)
+  - lanterna telefonului pe fata, la 09:00
+  - Alarmy (gratis), misiune QR pe oglinda din baie
+
+
+E PERICULOS PE TERMEN LUNG?
+---------------------------
+  Cortizol: 509 adulti - alarma la ora obisnuita nu schimba cortizolul.
+  Tensiune: +2,38 mmHg la trezire fortata - nesemnificativ pentru un om sanatos de 19 ani.
+  Riscul mare: doar daca dormi SUB 7 ore. Tu dormi 9 h 15.
+  => Fixul cel mai bun nu e sunetul mai bun, e sa dormi destul. Asta deja faci.

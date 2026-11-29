@@ -1,0 +1,108 @@
+name: test-gpu
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'video/proiect.py'
+      - 'video/ANALIZA.py'
+      - 'video/test/**'
+      - '.github/workflows/test-gpu.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: 1. Verific ce GPU are runnerul
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path loguri | Out-Null
+          $r = @()
+          $r += "=== PLACI VIDEO ==="
+          Get-CimInstance Win32_VideoController | ForEach-Object { $r += "  $($_.Name)  driver $($_.DriverVersion)" }
+          $r += "=== CPU ==="
+          $r += "  $((Get-CimInstance Win32_Processor).Name)  $((Get-CimInstance Win32_Processor).NumberOfLogicalProcessors) logice"
+          $r | Tee-Object -FilePath loguri\gpu-0.txt
+
+      - name: 2. Instalez onnxruntime-gpu 1.24.4 + CUDA 12
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          $pyver = (& $py --version)
+          "python: $pyver" | Tee-Object -FilePath loguri\gpu-1.txt
+          & $py -m pip install -q -U pip 2>&1 | Out-Null
+          $t0 = Get-Date
+          & $py -m pip install -q "onnxruntime-gpu==1.24.4" 2>&1 | Select-Object -Last 3 | Out-File -Append loguri\gpu-1.txt
+          "onnxruntime-gpu: $([int]((Get-Date)-$t0).TotalSeconds)s" | Out-File -Append loguri\gpu-1.txt
+          $t1 = Get-Date
+          foreach ($p in @("nvidia-cuda-runtime-cu12==12.9.79","nvidia-cublas-cu12==12.9.2.10","nvidia-cufft-cu12==11.4.1.4","nvidia-cudnn-cu12==9.28.1.4")) {
+            & $py -m pip install -q $p 2>&1 | Select-Object -Last 2 | Out-File -Append loguri\gpu-1.txt
+            "$p : exit=$LASTEXITCODE" | Out-File -Append loguri\gpu-1.txt
+          }
+          "CUDA pachete: $([int]((Get-Date)-$t1).TotalSeconds)s" | Out-File -Append loguri\gpu-1.txt
+
+      - name: 3. Verific providerii
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $py = (Get-Command python).Source
+          $r = @()
+          & $py -c "import onnxruntime as o;print('versiune:', o.__version__);print('provideri:', o.get_available_providers())" 2>&1 | ForEach-Object { $r += $_ }
+          & $py -c "import nvidia,os;print('nvidia:',os.listdir(os.path.dirname(nvidia.__file__)))" 2>&1 | ForEach-Object { $r += "nvidia: $_" }
+          & $py -m pip list 2>&1 | Select-String "onnxruntime|nvidia" | ForEach-Object { $r += "  $_" }
+          # unde is DLL-urile: cublasLt64_12.dll exista sau nu?
+          $dirs = & $py -c "import glob,sys,os;print(chr(10).join(d for b in sys.path if b for d in glob.glob(os.path.join(b,'nvidia','*','bin'))))"
+          foreach ($d in $dirs) { $r += "DLL: $d -> $((Get-ChildItem $d -Filter '*cublas*' -ErrorAction SilentlyContinue).Name -join ', ')" }
+          $r | Tee-Object -FilePath loguri\gpu-2.txt
+
+      - name: 4. TEST REAL - rulez un model ONNX pe GPU vs CPU
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          & $py -m pip install -q onnx 2>&1 | Out-Null
+          & $py video/test/test_gpu.py 2>&1 | Tee-Object -FilePath loguri\gpu-3.txt
+
+      - name: 5. Aplic patch-ul meu si verific
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          $env:PYTHONPATH = "$PWD\video"
+          $r = @()
+          # nu ma bazez pe cache: instalez onnx (altfel verificarea patch-ului da fals negativ)
+          & $py -m pip install -q onnx 2>&1 | Out-Null
+          Invoke-WebRequest "https://codeload.github.com/JuneYaooo/rea-video/zip/refs/heads/main" -OutFile rea.zip -UseBasicParsing
+          Expand-Archive rea.zip -DestinationPath rea -Force
+          New-Item -ItemType Directory -Force -Path rea-src | Out-Null
+          Copy-Item "$((Get-ChildItem rea -Directory | Select-Object -First 1).FullName)\*" rea-src -Recurse -Force
+          & $py -c "import proiect; print('patch:', proiect.patch_rea_video(r'$PWD\rea-src'))" 2>&1 | ForEach-Object { $r += $_ }
+          Select-String -Path rea-src\rea_video\stems.py -Pattern "_gpu_providers|_separate_gpu|_gpu_batch" | ForEach-Object { $r += "stems: $($_.Line.Trim())" }
+          Select-String -Path rea-src\rea_video\effects.py -Pattern "_gpu_providers" | ForEach-Object { $r += "effects: $($_.Line.Trim())" }
+          Select-String -Path rea-src\rea_video\overlay.py -Pattern "use_cuda" | ForEach-Object { $r += "overlay: $($_.Line.Trim())" }
+          # PATCH-URILE CHIAR IMPORTĂ? (un patch cu sintaxa buna poate cadea la import)
+          & $py -m pip install -q -e rea-src 2>&1 | Out-Null
+          & $py -c "import proiect;print('verificare:', proiect.verifica_patchuri(r'$PWD\rea-src', pyexe=r'$py') or 'OK - nimic rupt')" 2>&1 | ForEach-Object { $r += $_ }
+          & $py -c "import sys;sys.path.insert(0,'rea-src');import rea_video.features as F;print('IMPORT features OK, frames =', type(F.ShotSamples().frames).__name__)" 2>&1 | ForEach-Object { $r += $_ }
+          # rulez _gpu_providers din codul lor modificat
+          & $py -c "import sys; sys.path.insert(0,'rea-src'); from rea_video.stems import _gpu_providers; print('provideri ALESI:', _gpu_providers())" 2>&1 | ForEach-Object { $r += $_ }
+          $r | Tee-Object -FilePath loguri\gpu-4.txt
+
+      - name: Push logurile
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci@bot.local"
+          $b = git rev-parse --abbrev-ref HEAD
+          git fetch origin $b 2>&1 | Out-Null
+          git reset --soft origin/$b 2>&1 | Out-Null
+          git add -f loguri
+          git commit -m "ci: test gpu [skip ci]" 2>&1 | Out-Null
+          git push origin HEAD:$b 2>&1 | Select-Object -Last 3 | ForEach-Object { Write-Host $_ }

@@ -1,0 +1,49 @@
+OPRIRE PC
+=========
+
+UN FISIER. UN DUBLU-CLICK. ATAT.
+
+CUM SE FOLOSESTE
+----------------
+1. Dublu-click pe OPRIRE-PC.bat
+2. DA la admin
+3. Astepti 10 secunde. Vezi "GATA. E instalat si functioneaza."
+4. Apasa o tasta. Gata.
+
+Acelasi fisier merge la orice PC. Nu conteaza.
+
+CE FACE
+-------
+Doarme ascuns in Windows. La fiecare 5 minute se uita la 5 lucruri.
+FUNCTIONEAZA LA ORICE ORA, fara ore interzise.
+Opreste dupa 30 de minute fara sa atingi mouse-ul/tastatura, DAR NU
+opreste daca vreuna din astea e adevarata:
+
+  1. se aude ceva pe boxe/casti (film, muzica, YouTube, Netflix)
+  2. vreo aplicatie spune ca reda ceva (Chrome, Edge, Firefox, VLC...)
+  3. munceste ceva: ffmpeg, randare, editare video/audio, python care
+     mananca procesor, build (msbuild, dotnet, cargo, javac, node),
+     procesorul peste 35% de doua ori la rand
+  4. descarca ceva de pe internet (peste 1,5 MB in 5 secunde)
+
+Daca toate sunt linistite: 20 de secunde ragaz.
+Misti mouse-ul, se anuleaza. Chiar si in ultima secunda.
+
+FILMELE NU SE INTRERUP NICIODATA
+--------------------------------
+Nu exista regula de "2 ore de film si gata". Aia era in scriptul vechi
+si de aia te oprea. Acum nu mai exista.
+
+DACA VREI SA OPRESTI TU ACUM
+----------------------------
+Inchide PC-ul normal. Scriptul nu te incurca deloc.
+
+DACA VREI SA-L SCOTI
+--------------------
+Deschide cmd (Win+R, scrie cmd, Enter) si scrie:
+
+    schtasks /delete /tn OprirePC-Nou /f
+
+JURNAL (ce a decis si de ce)
+----------------------------
+%LOCALAPPDATA%\OprireNou\oprire.log

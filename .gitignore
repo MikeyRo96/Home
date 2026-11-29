@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build and cache output
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+.cache/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs and scratch
+*.log
+npm-debug.log*
+tmp/
+scratch/
+
+# Vendored Python compressor artifacts
+__pycache__/
+*.pyc
+testlogs/
+loguri/

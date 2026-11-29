@@ -1,0 +1,102 @@
+name: test-ps1
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'video/*.ps1'
+      - '.github/workflows/test-ps1.yml'
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Info
+        shell: pwsh
+        run: |
+          $PSVersionTable.PSVersion
+          Get-Command tar, curl | Select-Object Name, Source
+          Get-Command winget -ErrorAction SilentlyContinue | Select-Object Name
+
+      - name: Test 1 - INSTALARE-1-PYTHON.ps1
+        shell: pwsh
+        working-directory: video
+        run: |
+          ./INSTALARE-1-PYTHON.ps1
+          $py = Join-Path $env:LOCALAPPDATA 'py312\python.exe'
+          if (-not (Test-Path $py)) { throw 'python.exe lipseste' }
+          & $py --version
+          & $py -c "import sys;print('OK', sys.version_info[:3])"
+
+      - name: Test 2 - INSTALARE-2-FFMPEG.ps1
+        shell: pwsh
+        working-directory: video
+        run: |
+          ./INSTALARE-2-FFMPEG.ps1
+          $ff = Join-Path $env:LOCALAPPDATA 'ffbin'
+          if (-not (Test-Path "$ff\ffmpeg.exe"))  { throw 'ffmpeg lipseste' }
+          if (-not (Test-Path "$ff\ffprobe.exe")) { throw 'ffprobe lipseste' }
+          & "$ff\ffmpeg.exe" -version | Select-Object -First 1
+          & "$ff\ffprobe.exe" -version | Select-Object -First 1
+          # ffprobe real? (trebuie sa aiba optiunea -show_streams)
+          & "$ff\ffprobe.exe" -show_streams 2>&1 | Select-Object -First 2
+          if ($LASTEXITCODE -eq 0 -and $LASTEXITCODE -ne 1) { }
+          $out = & "$ff\ffprobe.exe" -h 2>&1 | Out-String
+          if ($out -notmatch 'show_streams') { throw 'ffprobe nu e real' }
+          Write-Host 'ffprobe REAL: OK'
+
+      - name: Test 3 - ffmpeg face un video de test
+        shell: pwsh
+        run: |
+          $ff = Join-Path $env:LOCALAPPDATA 'ffbin'
+          & "$ff\ffmpeg.exe" -v error -f lavfi -i "color=c=red:s=640x360:d=3" -f lavfi -i "color=c=blue:s=640x360:d=3" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0" -c:v libx264 -pix_fmt yuv420p "$env:TEMP\t.mp4"
+          if (-not (Test-Path "$env:TEMP\t.mp4")) { throw 'video de test lipseste' }
+          Get-Item "$env:TEMP\t.mp4" | Select-Object Name, Length
+          & "$ff\ffprobe.exe" -v error -print_format json -show_format "$env:TEMP\t.mp4" | Select-Object -First 5
+
+      - name: Test 4 - INSTALARE-3-REA-VIDEO.ps1
+        shell: pwsh
+        working-directory: video
+        run: |
+          ./INSTALARE-3-REA-VIDEO.ps1
+          $py = Join-Path $env:LOCALAPPDATA 'py312\python.exe'
+          & $py -c "import rea_video; print('rea_video', rea_video.__file__)"
+
+      - name: Test 5 - INSTALEAZA-TOT.bat (exact ce da userul dublu-click)
+        shell: cmd
+        run: |
+          cd video
+          call INSTALEAZA-TOT.bat
+          echo EXITCODE=%ERRORLEVEL%
+          if not exist "%LOCALAPPDATA%\py312\python.exe" (echo FARA_PYTHON & exit /b 1)
+          if not exist "%LOCALAPPDATA%\ffbin\ffmpeg.exe" (echo FARA_FFMPEG & exit /b 1)
+          if not exist "%LOCALAPPDATA%\ffbin\ffprobe.exe" (echo FARA_FFPROBE & exit /b 1)
+          if not exist "%LOCALAPPDATA%\ffbin\yt-dlp.exe" (echo FARA_YTDLP & exit /b 1)
+          echo TOATE_BINARELE_OK
+
+      - name: Test 6 - ANALIZEAZA-TOT.bat pe video local (fara YouTube)
+        shell: pwsh
+        run: |
+          $ffb = Join-Path $env:LOCALAPPDATA 'ffbin'
+          $py  = Join-Path $env:LOCALAPPDATA 'py312\python.exe'
+          & "$ffb\ffmpeg.exe" -v error -f lavfi -i "color=c=red:s=640x360:d=3" -f lavfi -i "color=c=blue:s=640x360:d=3" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0" -c:v libx264 -pix_fmt yuv420p "$env:TEMP\local.mp4"
+          $env:PATH = "$ffb;$env:PATH"
+          Push-Location video
+          & $py -m rea_video decompose "$env:TEMP\local.mp4" -o "$env:TEMP\out2" --lang en --no-vlm --no-packaging
+          Pop-Location
+          if (-not (Test-Path "$env:TEMP\out2\report.html")) { throw 'report.html lipseste' }
+          if (-not (Test-Path "$env:TEMP\out2\VIDEO.md")) { throw 'VIDEO.md lipseste' }
+          Write-Host 'RAPORT COMPLET OK'
+
+      - name: Test 7 - rea-video decompose pe video de test
+        shell: pwsh
+        run: |
+          $py  = Join-Path $env:LOCALAPPDATA 'py312\python.exe'
+          $ffb = Join-Path $env:LOCALAPPDATA 'ffbin'
+          $env:PATH = "$ffb;$env:PATH"
+          & $py -m rea_video decompose "$env:TEMP\t.mp4" -o "$env:TEMP\out" --lang en --no-vlm --no-packaging
+          if (-not (Test-Path "$env:TEMP\out\report.html")) { throw 'report.html lipseste' }
+          Get-ChildItem "$env:TEMP\out" | Select-Object Name

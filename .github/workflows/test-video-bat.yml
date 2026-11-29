@@ -1,0 +1,82 @@
+name: test-video-bat
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'video/*.bat'
+      - '.github/workflows/test-video-bat.yml'
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mediu
+        shell: cmd
+        run: |
+          echo TEMP=%TEMP%
+          echo WS=%GITHUB_WORKSPACE%
+          ver
+          where tar
+          where curl
+
+      - name: Test 1 - PORTHON.bat
+        shell: cmd
+        run: |
+          cd video
+          call PORTHON.bat
+          if not exist "%LOCALAPPDATA%\rea-video-tool\python\python.exe" (echo NO_PYTHON & exit /b 1)
+          "%LOCALAPPDATA%\rea-video-tool\python\python.exe" --version
+
+      - name: Test 2 - ffmpeg
+        shell: cmd
+        run: |
+          set "PY=%LOCALAPPDATA%\rea-video-tool\python\python.exe"
+          "%PY%" -m ensurepip --upgrade
+          "%PY%" -m pip install --quiet --upgrade imageio-ffmpeg
+          "%PY%" -c "import imageio_ffmpeg,os,shutil,pathlib;p=imageio_ffmpeg.get_ffmpeg_exe();d=pathlib.Path(os.environ['LOCALAPPDATA'])/'rea-video-tool'/'bin';d.mkdir(parents=True,exist_ok=True);shutil.copy(p,d/'ffmpeg.exe');print('ok')"
+          set "PATH=%LOCALAPPDATA%\rea-video-tool\bin;%PATH%"
+          ffmpeg -version | findstr /C:"version"
+
+      - name: Test 3 - yt-dlp + video de test
+        shell: cmd
+        run: |
+          mkdir "%GITHUB_WORKSPACE%\_out" 2>nul
+          curl -sL -o "%LOCALAPPDATA%\rea-video-tool\yt-dlp.exe" https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe
+          "%LOCALAPPDATA%\rea-video-tool\yt-dlp.exe" --version
+          set "PATH=%LOCALAPPDATA%\rea-video-tool\bin;%PATH%"
+          ffmpeg -v error -f lavfi -i "color=c=red:s=640x360:d=3" -f lavfi -i "color=c=blue:s=640x360:d=3" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0" -c:v libx264 -pix_fmt yuv420p "%GITHUB_WORKSPACE%\_out\t.mp4"
+          dir "%GITHUB_WORKSPACE%\_out"
+
+      - name: Test 4 - inspecteaza.py complet
+        shell: cmd
+        run: |
+          set "PY=%LOCALAPPDATA%\rea-video-tool\python\python.exe"
+          set "PATH=%LOCALAPPDATA%\rea-video-tool\bin;%PATH%"
+          "%PY%" video\inspecteaza.py "%GITHUB_WORKSPACE%\_out\t.mp4" --prag 0.30 > "%GITHUB_WORKSPACE%\_out\log4.txt" 2>&1
+          type "%GITHUB_WORKSPACE%\_out\log4.txt"
+          dir "%GITHUB_WORKSPACE%\_out"
+          if not exist "%GITHUB_WORKSPACE%\_out\t.xml" (echo XML_LIPSA)
+          if not exist "%GITHUB_WORKSPACE%\_out\t.edl" (echo EDL_LIPSA)
+          for /f "usebackq delims=" %%L in ("%GITHUB_WORKSPACE%\_out\log4.txt") do echo ::error::%%L
+
+      - name: Test 5 - 2-GASESTE-TAIETURILE.bat cu intrare automata
+        shell: cmd
+        run: |
+          set "PATH=%LOCALAPPDATA%\rea-video-tool\bin;%PATH%"
+          cd video
+          2-GASESTE-TAIETURILE.bat "%GITHUB_WORKSPACE%\_out\t.mp4" > "%GITHUB_WORKSPACE%\_out\log5.txt" 2>&1
+          echo EXITCODE=%ERRORLEVEL%
+          type "%GITHUB_WORKSPACE%\_out\log5.txt"
+          dir "%GITHUB_WORKSPACE%\_out"
+
+      - name: Urc tot ce a iesit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rezultate
+          path: _out/**
+          if-no-files-found: warn

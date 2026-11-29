@@ -1,0 +1,170 @@
+name: test-filmcraft
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'video/ANALIZA.py'
+      - 'video/inspecteaza.py'
+      - '.github/workflows/test-filmcraft.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pregatesc python + ffmpeg + video de test
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          Write-Host "python: $py"
+          & $py -m pip install -q imageio-ffmpeg
+          $ff = (& $py -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())").Trim()
+          Write-Host "ffmpeg: $ff"
+          & $ff -y -v error -f lavfi -i "color=c=red:s=640x360:d=2" -f lavfi -i "color=c=blue:s=640x360:d=2" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0" -c:v libx264 -pix_fmt yuv420p t.mp4
+          Write-Host "t.mp4: $(Test-Path t.mp4) $((Get-Item t.mp4).Length) bytes"
+
+      - name: Rulez inspecteaza.py
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          # copiez ffmpeg SI ffprobe ca binare reale (fara ele inspecteaza.py se opreste)
+          $ffsrc = (& $py -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())").Trim()
+          Write-Host "ffmpeg sursa: $ffsrc"
+          New-Item -ItemType Directory -Force -Path bin | Out-Null
+          Copy-Item $ffsrc "bin\ffmpeg.exe" -Force
+          Copy-Item $ffsrc "bin\ffprobe.exe" -Force
+          $env:PATH = "$PWD\bin;" + $env:PATH
+          Write-Host "PATH: $($env:PATH.Substring(0,60))"
+          & "bin\ffmpeg.exe" -version 2>&1 | Select-Object -First 1 | Write-Host
+          & "bin\ffmpeg.exe" -y -v error -f lavfi -i "color=c=red:s=640x360:d=2" -f lavfi -i "color=c=blue:s=640x360:d=2" -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0" -c:v libx264 -pix_fmt yuv420p t.mp4 2>&1
+          Write-Host "t.mp4: $((Get-Item t.mp4).Length) bytes"
+          New-Item -ItemType Directory -Force -Path loguri | Out-Null
+          & $py "video\inspecteaza.py" t.mp4 *>&1 | Tee-Object -FilePath loguri\inspecteaza.txt
+          "EXIT=$LASTEXITCODE" | Out-File -Append loguri\inspecteaza.txt
+          Get-ChildItem t.* | Select-Object Name, Length | Format-Table | Out-String | Tee-Object -Append loguri\inspecteaza.txt
+
+      - name: Verific XML
+        shell: pwsh
+        run: |
+          if (-not (Test-Path t.xml)) { Write-Host "::error::NU EXISTA t.xml"; exit 1 }
+          New-Item -ItemType Directory -Force -Path loguri | Out-Null
+          $r = @()
+          $x = Get-Content t.xml -Raw
+          foreach ($k in '<pathurl>','<timebase>','<width>','clipitem','samplerate') {
+            if ($x -match [regex]::Escape($k)) { $r += "OK    $k" } else { $r += "LIPSA $k" }
+          }
+          try { [xml]$doc = $x; $r += "XML VALID" } catch { $r += "XML INVALID: $_" }
+          $r | Tee-Object -FilePath loguri\xml.txt
+
+      - name: Descarc FilmCraft si verific binarul
+        shell: pwsh
+        run: |
+          $d = Invoke-RestMethod "https://api.github.com/repos/storytold/filmcraft/releases/latest" -Headers @{ "User-Agent" = "ci" }
+          $a = $d.assets | Where-Object { $_.name -like "*windows-x64-portable.zip" } | Select-Object -First 1
+          Write-Host "::error::VER ${($d.tag_name)} $([int]($a.size/1MB))MB $($a.name)"
+          Invoke-WebRequest $a.browser_download_url -OutFile fc.zip -UseBasicParsing
+          Write-Host "descarcat: $([int]((Get-Item fc.zip).Length/1MB)) MB"
+          Expand-Archive fc.zip -DestinationPath fc -Force
+          $exe = Get-ChildItem fc -Recurse -Filter *.exe | Sort-Object Length -Descending | Select-Object -First 1
+          Write-Host "::error::EXE $($exe.Name) $([int]($exe.Length/1MB))MB"
+          Write-Host "::error::CALE $($exe.FullName)"
+
+      - name: Pornesc FilmCraft cu XML-ul meu (headless check)
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem fc -Recurse -Filter *.exe | Sort-Object Length -Descending | Select-Object -First 1
+          $t = Start-Process -FilePath $exe.FullName -ArgumentList "`"$PWD\t.xml`"" -PassThru
+          Start-Sleep -Seconds 20
+          if ($t.HasExited) { "A IESIT cu cod $($t.ExitCode)" | Tee-Object -FilePath loguri\filmcraft.txt }
+          else { "RULEAZA - a ramas deschis 20s cu XML incarcat" | Tee-Object -FilePath loguri\filmcraft.txt; $t | Stop-Process -Force }
+
+
+      - name: PROIECT multi-track - il fac si il deschid
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          $env:PATH = "$PWD\bin;" + $env:PATH
+          New-Item -ItemType Directory -Force -Path "an" | Out-Null
+          New-Item -ItemType Directory -Force -Path "an\stems" | Out-Null
+          $bd = @{
+            fps = "60/1"
+            duration = 6.0
+            cuts = @( @{ t = "2.0" }, @{ t = "4.0" } )
+            sfx = @{ events = @( @{ t = 1.2; type = "impact"; strength = 8 }, @{ t = 3.1; type = "whoosh"; strength = 4 }, @{ t = 5.2; type = "click"; strength = 2 } ) }
+            music = @{ beats = @( 0.5, 1.0, 1.5, 2.0, 2.5, 3.0 ) }
+            shots = @(
+              @{ start="0.0"; end="2.0"; label="live_action"; overlays=@( @{ type="subtitle"; text="Bem PAM PAM" } ) },
+              @{ start="2.0"; end="4.0"; label="code_render"; overlays=@( @{ type="static_overlay"; text="HUD" } ) },
+              @{ start="4.0"; end="6.0"; label="live_action"; overlays=@( @{ type="text_callout"; text="OHIO" }, @{ type="graphic_sticker" } ) }
+            )
+          }
+          $bd | ConvertTo-Json -Depth 6 | Set-Content an\breakdown.json -Encoding utf8
+          Copy-Item t.mp4 an\v.mp4 -Force
+          foreach ($n in "original","vocals","music","effects") {
+            & bin\ffmpeg.exe -y -v error -f lavfi -i "sine=frequency=440:duration=6" "an\stems\$n.wav"
+          }
+          Write-Host "breakdown + stems facute"
+          & $py "video\proiect.py" an --video an\v.mp4 -o "an\PROIECT.xml" --fps "60/1" --durata 6.0 --ffmpeg "bin\ffmpeg.exe" *>&1 | Tee-Object -FilePath loguri\proiect.txt
+          "EXIT=$LASTEXITCODE" | Out-File -Append loguri\proiect.txt
+          if (Test-Path an\PROIECT.xml) { "XML: $((Get-Item an\PROIECT.xml).Length) bytes" | Out-File -Append loguri\proiect.txt }
+          if (Test-Path an\PROIECT.md)   { "MD : $((Get-Item an\PROIECT.md).Length) bytes"   | Out-File -Append loguri\proiect.txt }
+
+      - name: Verific track-urile din XML
+        shell: pwsh
+        run: |
+          if (-not (Test-Path an\PROIECT.xml)) { "NU EXISTA PROIECT.xml" | Out-File loguri\proiect-verif.txt; exit 1 }
+          [xml]$d = Get-Content an\PROIECT.xml -Raw
+          $r = @()
+          $vt = $d.xmeml.sequence.media.video.track
+          $at = $d.xmeml.sequence.media.audio.track
+          $r += "TRACK-URI VIDEO: $($vt.Count)"
+          $r += "TRACK-URI AUDIO: $($at.Count)"
+          $i = 0
+          foreach ($t in $vt) { $i++; $r += "  V$i : $($t.clipitem.Count) clipuri -> $($t.clipitem[0].name)" }
+          $i = 0
+          foreach ($t in $at) { $i++; $r += "  A$i : $($t.clipitem[0].name)" }
+          $r += "pathurl: $(($d.xmeml.sequence.media.video.track[0].clipitem[0].file.pathurl) -ne $null)"
+          $r += "A4 clipuri (SFX separate): $($at[3].clipitem.Count)"
+          if ($at[3].clipitem.Count -gt 0) { $r += "  primul: $($at[3].clipitem[0].name)" }
+          $mk = $d.SelectNodes("//marker")
+          $r += "markere pe beat: $($mk.Count)"
+          $sfxdir = Get-ChildItem "an\stems\sfx" -Filter *.wav -ErrorAction SilentlyContinue
+          $r += "felii wav pe disc: $($sfxdir.Count)"
+          $r | Tee-Object -FilePath loguri\proiect-verif.txt
+
+      - name: FilmCraft deschide AMBELE proiecte
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem fc -Recurse -Filter *.exe | Sort-Object Length -Descending | Select-Object -First 1
+          $rez = @()
+          foreach ($f in @("PROIECT.xml","PROIECT-PREMIERE.xml")) {
+            if (-not (Test-Path "an\$f")) { $rez += "$f : NU EXISTA"; continue }
+            $t = Start-Process -FilePath $exe.FullName -ArgumentList "`"$PWD\an\$f`"" -PassThru
+            Start-Sleep -Seconds 22
+            if ($t.HasExited) { $rez += "$f : A IESIT cu cod $($t.ExitCode)  <<< PROBLEMA" }
+            else { $rez += "$f : OK - a stat 22s deschis"; $t | Stop-Process -Force }
+          }
+          # verific track-urile dezactivate
+          [xml]$d1 = Get-Content "an\PROIECT.xml" -Raw
+          $v = $d1.xmeml.sequence.media.video.track
+          $rez += "FilmCraft: V1 enabled=$($v[0].enabled) | V2 enabled=$($v[1].enabled)"
+          [xml]$d2 = Get-Content "an\PROIECT-PREMIERE.xml" -Raw
+          $v2 = $d2.xmeml.sequence.media.video.track
+          $rez += "Premiere : V1 enabled=$($v2[0].enabled) | V2 enabled=$($v2[1].enabled)"
+          $rez | Tee-Object -FilePath loguri\filmcraft-proiect.txt
+
+      - name: Push logurile
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci@bot.local"
+          git add -f loguri
+          git commit -m "ci: loguri filmcraft [skip ci]" 2>&1 | Out-Null
+          git push 2>&1 | Out-Null

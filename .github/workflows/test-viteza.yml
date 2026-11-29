@@ -1,0 +1,88 @@
+name: test-viteza
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'video/ANALIZA.py'
+      - '.github/workflows/test-viteza.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pregatesc ffmpeg real + video de 8 min
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path loguri | Out-Null
+          $r = @()
+          $r += "CPU: $((Get-CimInstance Win32_Processor).NumberOfLogicalProcessors) nuclee logice"
+          $r += "RAM: $([int]((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1MB)) MB"
+          $d = Invoke-RestMethod "https://api.github.com/repos/GyanD/codexffmpeg/releases/latest" -Headers @{ "User-Agent" = "ci" }
+          $a = $d.assets | Where-Object { $_.name -like "*essentials_build.zip" } | Select-Object -First 1
+          Invoke-WebRequest $a.browser_download_url -OutFile ff.zip -UseBasicParsing
+          Expand-Archive ff.zip -DestinationPath ffx -Force
+          New-Item -ItemType Directory -Force -Path bin | Out-Null
+          Copy-Item (Get-ChildItem ffx -Recurse -Filter ffmpeg.exe | Select-Object -First 1).FullName "bin\ffmpeg.exe" -Force
+          Copy-Item (Get-ChildItem ffx -Recurse -Filter ffprobe.exe | Select-Object -First 1).FullName "bin\ffprobe.exe" -Force
+          $t0 = Get-Date
+          & bin\ffmpeg.exe -y -v error -f lavfi -i "testsrc2=size=640x360:rate=30:duration=480" -f lavfi -i "sine=frequency=440:duration=480" -c:v libx264 -preset ultrafast -crf 45 -c:a aac -shortest v8.mp4
+          $r += "video 8 min facut in $([int]((Get-Date)-$t0).TotalSeconds)s: $([int]((Get-Item v8.mp4).Length/1MB)) MB"
+          $r | Tee-Object -FilePath loguri\viteza-0.txt
+
+      - name: Instalez rea-video
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          & $py -m pip install -q numpy "opencv-python-headless<5" pillow pyyaml onnxruntime 2>&1 | Out-Null
+          Invoke-WebRequest "https://codeload.github.com/JuneYaooo/rea-video/zip/refs/heads/main" -OutFile rea.zip -UseBasicParsing
+          Expand-Archive rea.zip -DestinationPath rea -Force
+          $src = (Get-ChildItem rea -Directory | Select-Object -First 1).FullName
+          & $py -m pip install -q -e $src 2>&1 | Select-Object -Last 2 | ForEach-Object { Write-Host $_ }
+          New-Item -ItemType Directory -Force -Path rea-src | Out-Null
+          Copy-Item "$src\*" rea-src -Recurse -Force
+          "instalat" | Out-File loguri\viteza-1.txt
+
+      - name: MASOR - patch memorie + toate nucleele
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          $env:PATH = "$PWD\bin;$env:PATH"
+          $env:PYTHONPATH = "$PWD\video"
+          & $py -c "import proiect;print('patch:',proiect.patch_rea_video(r'$PWD\rea-src'))" | Out-File loguri\viteza-2.txt
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $t0 = Get-Date
+          "INCEPE decompose pe 8 min..." | Out-File -Append loguri\viteza-2.txt
+          & $py -m rea_video decompose v8.mp4 -o out --lang en --no-vlm --no-ocr --no-whole *>&1 | Out-File loguri\decompose-brut.txt
+          $sec = [int]((Get-Date)-$t0).TotalSeconds
+          "DECOMPOSE: $sec s pentru 480 s de video = $([math]::Round($sec/480,2))x durata" | Out-File -Append loguri\viteza-2.txt
+          "EXIT=$LASTEXITCODE" | Out-File -Append loguri\viteza-2.txt
+          Get-ChildItem out | Select-Object Name | Format-Table | Out-String | Out-File -Append loguri\viteza-2.txt
+
+      - name: MASOR - proiectul multi-track
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          $env:PATH = "$PWD\bin;$env:PATH"
+          $env:PYTHONPATH = "$PWD\video"
+          $t0 = Get-Date
+          & $py video\proiect.py out --video v8.mp4 -o "out\PROIECT.xml" --durata 480 --fps "30/1" --ffmpeg "bin\ffmpeg.exe" *>&1 | Out-File loguri\viteza-3.txt
+          $sec = [int]((Get-Date)-$t0).TotalSeconds
+          "PROIECT multi-track: $sec s" | Out-File -Append loguri\viteza-3.txt
+          if (Test-Path out\PROIECT.xml) { "XML: $((Get-Item out\PROIECT.xml).Length) B" | Out-File -Append loguri\viteza-3.txt }
+
+      - name: Push logurile
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci@bot.local"
+          git add -f loguri
+          git commit -m "ci: masuratoare viteza [skip ci]" 2>&1 | Out-Null
+          git push 2>&1 | Out-Null

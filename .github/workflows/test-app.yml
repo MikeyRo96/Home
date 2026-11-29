@@ -1,0 +1,92 @@
+name: test-app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'video/ANALIZA.py'
+      - 'video/RULEAZA.bat'
+      - '.github/workflows/test-app.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: TOT intr-un pas
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "$PWD\testlogs" | Out-Null
+          $log = New-Object System.Collections.Generic.List[string]
+          function L($m) { $log.Add([string]$m); Write-Host $m }
+          function Stop-Cu($m) {
+            L "STOP: $m"
+            $log | Out-File "$PWD\testlogs\REZULTAT.txt" -Encoding utf8
+            throw $m
+          }
+
+          # ---- 1. ffmpeg ----
+          # ffmpeg vine de la imageio-ffmpeg (pip), nu depindem de runner
+          $ff = $null
+          $cand = @('C:\ProgramData\chocolatey\bin\ffmpeg.exe','C:\hostedtoolcache\windows\ffmpeg\*\x64\ffmpeg.exe')
+          foreach ($c in $cand) {
+            $g = Get-ChildItem $c -ErrorAction SilentlyContinue | Select-Object -First 1
+            if ($g) { $ff = $g.FullName; break }
+          }
+          if (-not $ff) {
+            & python -m pip install -q imageio-ffmpeg 2>&1 | Out-Null
+            $ff = (& python -c "import imageio_ffmpeg,sys;sys.stdout.write(imageio_ffmpeg.get_ffmpeg_exe())" 2>$null)
+          }
+          L "ffmpeg: $ff"
+          if (-not $ff -or -not (Test-Path $ff)) {
+            L "caut altundeva..."
+            Get-ChildItem C:\ -Filter ffmpeg.exe -Recurse -Depth 4 -ErrorAction SilentlyContinue | Select-Object -First 3 | ForEach-Object { L "gasit: $($_.FullName)" }
+            Stop-Cu "nu exista ffmpeg pe runner"
+          }
+
+          # ---- 2. video de test ----
+          $v = Join-Path $PWD 't.mp4'
+          & $ff -y -v error -f lavfi -i "color=c=red:s=640x360:d=3" -f lavfi -i "color=c=blue:s=640x360:d=3" `
+             -filter_complex "[0:v][1:v]concat=n=2:v=1:a=0" -c:v libx264 -pix_fmt yuv420p $v 2>&1 | ForEach-Object { L "ffmpeg| $_" }
+          L "cod ffmpeg: $LASTEXITCODE"
+          if (-not (Test-Path $v)) { Stop-Cu "nu s-a facut t.mp4" }
+          L "t.mp4 = $((Get-Item $v).Length) bytes"
+
+          # ---- 3. EXACT CA USERUL: PATH gol + RULEAZA.bat ----
+          $env:PYTHONIOENCODING = 'utf-8'
+          $env:PATH = "C:\Windows\System32;C:\Windows;C:\Windows\System32\WindowsPowerShell\v1.0"
+          L "PATH simulat: $env:PATH"
+          $t0 = Get-Date
+          Push-Location "video"
+          cmd /c "RULEAZA.bat `"$v`" 2>&1" | ForEach-Object { L "BAT| $_" }
+          L "cod RULEAZA.bat: $LASTEXITCODE  ($([int]((Get-Date)-$t0).TotalSeconds)s)"
+          Pop-Location
+
+          # ---- 4. ce a produs ----
+          $ok = $true
+          $base = Join-Path $env:LOCALAPPDATA 'AnalizaVideo'
+          foreach ($f in 'python\python.exe','bin\ffmpeg.exe','bin\ffprobe.exe','bin\yt-dlp.exe','rea-src\pyproject.toml') {
+            $p = Join-Path $base $f
+            if (Test-Path $p) { L "OK    $f" } else { L "LIPSA $f"; $ok = $false }
+          }
+          foreach ($f in 't.xml','t.edl','t-raport.html') {
+            $p = Join-Path $PWD $f
+            if (Test-Path $p) { L "OK    $f ($((Get-Item $p).Length) B)" } else { L "LIPSA $f"; $ok = $false }
+          }
+          if ($ok) { L "REZULTAT: TOT BUN" } else { L "REZULTAT: LIPSESC FISIERE" }
+
+          $log | Out-File "$PWD\testlogs\REZULTAT.txt" -Encoding utf8
+          if (-not $ok) { throw "lipsesc fisiere" }
+
+      - name: Pastrez logul ca artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rezultat-test
+          path: testlogs/REZULTAT.txt
+          if-no-files-found: warn

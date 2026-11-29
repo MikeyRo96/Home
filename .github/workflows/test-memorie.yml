@@ -1,0 +1,105 @@
+name: test-memorie
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'video/ANALIZA.py'
+      - 'video/proiect.py'
+      - '.github/workflows/test-memorie.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1. Fac un video LUNG de test (12 min, cu audio)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          New-Item -ItemType Directory -Force -Path loguri | Out-Null
+          $py = (Get-Command python).Source
+          & $py -m pip install -q imageio-ffmpeg 2>&1 | Select-Object -Last 2
+          # ffmpeg + ffprobe REALE (imageio-ffmpeg n-are ffprobe)
+          $d = Invoke-RestMethod "https://api.github.com/repos/GyanD/codexffmpeg/releases/latest" -Headers @{ "User-Agent" = "ci" }
+          $a = $d.assets | Where-Object { $_.name -like "*essentials_build.zip" } | Select-Object -First 1
+          "descarc $($a.name) $([int]($a.size/1MB)) MB" | Tee-Object -FilePath loguri\1-video.txt
+          Invoke-WebRequest $a.browser_download_url -OutFile ff.zip -UseBasicParsing
+          Expand-Archive ff.zip -DestinationPath ffx -Force
+          New-Item -ItemType Directory -Force -Path bin | Out-Null
+          $fe = Get-ChildItem ffx -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          $fpe = Get-ChildItem ffx -Recurse -Filter ffprobe.exe | Select-Object -First 1
+          Copy-Item $fe.FullName "bin\ffmpeg.exe" -Force
+          Copy-Item $fpe.FullName "bin\ffprobe.exe" -Force
+          "ffmpeg: $($fe.Name) | ffprobe: $($fpe.Name)" | Out-File -Append loguri\1-video.txt
+          $env:PATH = "$PWD\bin;$env:PATH"
+          & bin\ffmpeg.exe -y -v error -f lavfi -i "testsrc=size=480x270:rate=30:duration=700" -f lavfi -i "sine=frequency=440:duration=700" -c:v libx264 -preset ultrafast -crf 45 -c:a aac -shortest lung.mp4
+          "ffmpeg exit: $LASTEXITCODE" | Tee-Object -FilePath loguri\1-video.txt
+          $r = @()
+          if (Test-Path lung.mp4) { $r += "lung.mp4: $([int]((Get-Item lung.mp4).Length/1MB)) MB" } else { $r += "NU EXISTA lung.mp4" }
+          & bin\ffprobe.exe -v error -show_entries format=duration -of default=nw=1:nk=1 lung.mp4 2>&1 | ForEach-Object { $r += "durata: $_ s" }
+          $r | Tee-Object -FilePath loguri\1-video.txt
+
+      - name: 2. Instalez rea-video (fara OCR, ca sa mearga repede)
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          & $py -m pip install -q "numpy" "opencv-python-headless<5" "pillow" "pyyaml" "onnxruntime" 2>&1 | Out-Null
+          Invoke-WebRequest "https://codeload.github.com/JuneYaooo/rea-video/zip/refs/heads/main" -OutFile rea.zip -UseBasicParsing
+          Expand-Archive rea.zip -DestinationPath rea -Force
+          $src = (Get-ChildItem rea -Directory | Select-Object -First 1).FullName
+          & $py -m pip install -q -e $src 2>&1 | Select-Object -Last 3
+          "rea-video: $((& $py -c 'import rea_video;print(rea_video.__file__)'))" | Tee-Object -FilePath loguri\2-instalare.txt
+          $src | Out-File -Append loguri\2-instalare.txt
+
+      - name: 3. Aplic PATCH-ul de memorie
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          $env:PYTHONPATH = "$PWD\video"
+          & $py -c "import proiect;print('patch:', proiect.patch_rea_video(r'$PWD\rea-src'))" 2>&1 | Tee-Object -FilePath loguri\3-patch.txt
+          # mut sursa unde o asteapta ANALIZA.py
+          $src = (Get-ChildItem rea -Directory | Select-Object -First 1).FullName
+          if (-not (Test-Path rea-src)) { New-Item -ItemType Directory -Force -Path rea-src | Out-Null }
+          Copy-Item "$src\*" rea-src -Recurse -Force
+          & $py -c "import proiect;print('patch pe rea-src:', proiect.patch_rea_video(r'$PWD\rea-src'))" 2>&1 | Out-File -Append loguri\3-patch.txt
+          Select-String -Path rea-src\rea_video\audio.py -Pattern "PATCH: fereastra" | ForEach-Object { "gasit in audio.py: $($_.Line.Trim())" } | Out-File -Append loguri\3-patch.txt
+
+      - name: 4. Rulez decompose pe video de 12 min
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          $env:PATH = "$PWD\bin;$env:PATH"
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $t0 = Get-Date
+          & $py -m rea_video decompose lung.mp4 -o out --lang en --no-vlm --no-ocr --no-whole *>&1 | Tee-Object -FilePath loguri\4-decompose.txt
+          "EXIT=$LASTEXITCODE  timp=$([int]((Get-Date)-$t0).TotalSeconds)s" | Out-File -Append loguri\4-decompose.txt
+          Get-ChildItem out -ErrorAction SilentlyContinue | Select-Object Name, Length | Format-Table | Out-String | Out-File -Append loguri\4-decompose.txt
+
+      - name: 5. Fac PROIECTUL multi-track
+        shell: pwsh
+        run: |
+          $py = (Get-Command python).Source
+          $env:PATH = "$PWD\bin;$env:PATH"
+          $env:PYTHONPATH = "$PWD\video"
+          & $py video\proiect.py out --video lung.mp4 -o "out\PROIECT.xml" --durata 720 --fps "30/1" --ffmpeg "bin\ffmpeg.exe" *>&1 | Tee-Object -FilePath loguri\5-proiect.txt
+          if (Test-Path out\PROIECT.xml) {
+            [xml]$d = Get-Content out\PROIECT.xml -Raw
+            "TRACK video: $($d.xmeml.sequence.media.video.track.Count)" | Out-File -Append loguri\5-proiect.txt
+            "TRACK audio: $($d.xmeml.sequence.media.audio.track.Count)" | Out-File -Append loguri\5-proiect.txt
+          }
+
+      - name: Push logurile
+        if: always()
+        shell: pwsh
+        run: |
+          git config user.name "ci-bot"
+          git config user.email "ci@bot.local"
+          git add -f loguri
+          git commit -m "ci: loguri memorie [skip ci]" 2>&1 | Out-Null
+          git push 2>&1 | Out-Null

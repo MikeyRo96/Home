@@ -1,0 +1,47 @@
+OPRIRE PC - CONFIGURATIA STRATEGICA
+====================================
+
+INSTALARE: dublu-click pe INSTALEAZA-ACUM.bat, da "Da" la admin.
+Atat. Nu ai nimic de ales.
+
+
+LOGICA (gandita pentru cum te uiti tu la YouTube)
+-------------------------------------------------
+A. 20 min fara mouse/tastatura SI nimic nu se reda      -> OPRESTE
+B. daca se reda orice (video, film, MUZICA)             -> NU opreste
+C. 2 ore de redare FARA SA ATINGI NIMIC                 -> OPRESTE
+D. 02:00 noaptea, in fiecare zi                         -> OPRESTE ORICUM
+
+
+DE CE C SE RESETEAZA CAND ATINGI MOUSE-UL
+-----------------------------------------
+Cronometrul de 2 ore porneste de la ultima atingere de mouse/tastatura,
+nu de la inceputul video-ului.
+
+  - te uiti la un film de 3 h si misti mouse-ul din cand in cand  -> NU se opreste
+  - pui un video si adormi 2 h fara sa atingi nimic               -> SE OPREȘTE
+
+Exact ce ai cerut: "nu inchizi daca am video pornit, doar dupa
+multe timp, de ex peste o ora sau 2".
+
+
+TABEL CU CE FACI / CE FACE
+--------------------------
+  video 15 min, apoi stai 10 min              -> NU
+  video terminat, pleci 21 min, nimic pornit  -> OPRESTE (A)
+  pleci 25 min, muzica pornita                -> NU (B)
+  film 90 min, misti mouse-ul                 -> NU (B)
+  film, ADORMI 2 h fara sa atingi nimic       -> OPRESTE (C)
+  adormi la 23:00 cu YouTube                  -> OPRESTE la 02:00 (D)
+
+
+SCURTATURI
+----------
+  shutdown /a                     anuleaza oprirea (5 min preaviz)
+  INSTALEAZA-ACUM.bat             reinstaleaza / reseteaza
+  OPRIRE-PC.bat                   meniu: stare, reinstall, dezinstalare
+
+
+JURNAL
+------
+  %LOCALAPPDATA%\OprireEnergie\oprire.log
