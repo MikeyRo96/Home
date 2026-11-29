@@ -4,6 +4,7 @@
 
 | # | Fișier | Ce e | Mărime |
 |---|---|---|---|
+**📋** | **`REZUMAT-TOTAL.md`** | ⭐ **TOT PE SCURT.** Ce am descoperit, toate fișierele, ce să faci în 7 pași, cifrele, miturile | 10 KB |
 **🛠️** | **`../unelte/CALCULATOR.html`** | ⭐ **DUBLU-CLICK.** Calculator offline: cifrele tale → ce să faci. + 23 de surse etichetate + jurnal de teste | 19 KB |
 **🔍** | **`CINE-STIE-CODUL.md`** | 🔬 **cine pretinde că știe codul.** Granița client/ranking. Gielen, MatPat, STA 6, critica academică. Toate site-urile, toate grupurile | 32 KB |
 **⭐** | **`PLANUL-MEU.md`** | 🎯 **îNCEPE AICI dacă vrei să faci ceva.** Ce aș face eu, cu cost, risc și verdict. + GitHub real + grupuri adânci | 28 KB |
