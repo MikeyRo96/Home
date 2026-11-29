@@ -1,0 +1,50 @@
+CALCULATOR YOUTUBE — cum se folosește
+=====================================
+
+DUBLU-CLICK pe CALCULATOR.html
+Se deschide în browser. Gata.
+
+Nu se instalează nimic. Nu cere cont. Nu trimite date nicăieri.
+Merge și fără internet.
+
+
+CE FACE
+-------
+TAB 1 — CALCULEAZĂ
+  Iei cifrele din YouTube Studio și le pui acolo.
+  Îți spune:
+    - CTR și dacă e bun (bandă 2-10%)
+    - Retenție și dacă e în bandă pentru lungimea ta
+    - View Velocity (ideea lui Matt Gielen): % din abonați care intră în 48h
+    - CE SĂ FACI, în ordine, cu prioritate
+
+  Regula din spate: o singură variabilă per test.
+
+TAB 2 — CINE ZICE CE
+  23 de surse, de la "document public" la "vinde ceva".
+  Fiecare cu etichetă: REAL / PARȚIAL / NU / VINDE.
+  Aici vezi pe cine crezi și pe cine nu.
+
+TAB 3 — JURNALUL MEU
+  Notezi fiecare video: bifă DA/NU, thumbnail A/B/C, impresii, views.
+  Se salvează în browser. Export CSV pentru Excel.
+  După 10 intrări ai propriul tău tabel de adevăr.
+
+
+DE UNDE VIN CIFRELE
+-------------------
+CTR 2-10%        — YouTube a declarat că jumătate din canale sunt aici
+Retenție benzi   — Alan Spicer (euristică, nu oficial)
+View Velocity    — Matt Gielen (date reale, 1 canal, + narațiune)
+Satisfacție      — Todd Beaupré (oficial)
+Diversitate DPP  — paper CIKM 2018 (peer-reviewed)
+"Nu există shadowban" — mai multe surse independente
+
+NIMENI de aici nu are codul din server. Pentru că nu pleacă din datacenter.
+
+
+ORDINEA DE CITIRE A FIȘIERELOR
+------------------------------
+1. unelte/CITESTE-MA.txt      (ăsta)
+2. cercetare/00-INDEX.md      (harta)
+3. cercetare/PLANUL-MEU.md    (ce să faci)

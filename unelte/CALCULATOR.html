@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Calculator YouTube — toate școlile</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#0d1117;color:#e6edf3;padding:16px;line-height:1.5}
+h1{font-size:22px;margin-bottom:4px}
+.sub{color:#8b949e;font-size:13px;margin-bottom:16px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:9px 16px;background:#161b22;border:1px solid #30363d;border-radius:8px;cursor:pointer;font-size:14px;color:#8b949e}
+.tab.on{background:#1f6feb;border-color:#1f6feb;color:#fff;font-weight:600}
+.panel{display:none}.panel.on{display:block}
+.card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;margin-bottom:12px;color:#58a6ff}
+label{display:block;font-size:13px;color:#8b949e;margin-bottom:4px;margin-top:10px}
+input{width:100%;padding:10px;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#e6edf3;font-size:15px}
+input:focus{outline:none;border-color:#1f6feb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{padding:12px 20px;background:#238636;border:none;border-radius:8px;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px}
+button:hover{background:#2ea043}
+button.alt{background:#21262d;border:1px solid #30363d}
+button.alt:hover{background:#30363d}
+.res{margin-top:14px}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #21262d;font-size:14px;gap:12px}
+.row:last-child{border:none}
+.k{color:#8b949e;flex:1}
+.v{font-weight:700;text-align:right}
+.g{color:#3fb950}.y{color:#d29922}.r{color:#f85149}.b{color:#58a6ff}
+.big{font-size:26px}
+.prio{padding:12px;border-radius:8px;margin-bottom:8px;font-size:14px;border-left:4px solid}
+.p1{background:#2d1117;border-color:#f85149}
+.p2{background:#2d2109;border-color:#d29922}
+.p3{background:#0d2818;border-color:#3fb950}
+.p4{background:#0d1d2d;border-color:#58a6ff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:8px 6px;border-bottom:1px solid #30363d;color:#8b949e;font-size:12px;text-transform:uppercase}
+td{padding:9px 6px;border-bottom:1px solid #21262d;vertical-align:top}
+tr:hover td{background:#1c2128}
+.who{color:#58a6ff;font-weight:600;white-space:nowrap}
+.claim{color:#e6edf3}
+.ver{font-size:12px}
+.tag{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700}
+.t-real{background:#0d2818;color:#3fb950}
+.t-part{background:#2d2109;color:#d29922}
+.t-no{background:#2d1117;color:#f85149}
+.t-bs{background:#2a0f14;color:#ff7b72}
+#log{margin-top:10px}
+.note{font-size:12px;color:#8b949e;margin-top:10px;font-style:italic}
+</style>
+</head>
+<body>
+
+<h1>Calculator YouTube</h1>
+<div class="sub">Toate școlile care pretind că au descoperit algoritmul — puse să-ți spună ce să faci cu cifrele tale. Offline. Fără cont. Fără instalare.</div>
+
+<div class="tabs">
+  <div class="tab on" onclick="tab(0,this)">📊 Calculează</div>
+  <div class="tab" onclick="tab(1,this)">🔍 Cine zice ce</div>
+  <div class="tab" onclick="tab(2,this)">📝 Jurnalul meu</div>
+</div>
+
+<!-- TAB 0 -->
+<div class="panel on" id="p0">
+<div class="card">
+<h2>1. Cifrele tale (din YouTube Studio)</h2>
+<div class="grid">
+<div><label>Impresii</label><input id="imp" type="number" placeholder="ex: 5000"></div>
+<div><label>Views</label><input id="views" type="number" placeholder="ex: 250"></div>
+<div><label>Lungime video (secunde)</label><input id="len" type="number" placeholder="ex: 600"></div>
+<div><label>Durata medie vizionare (sec)</label><input id="avd" type="number" placeholder="ex: 210"></div>
+<div><label>Abonați totali</label><input id="subs" type="number" placeholder="ex: 300"></div>
+<div><label>Views de la abonați, primele 48h</label><input id="subviews" type="number" placeholder="ex: 40"></div>
+</div>
+<button onclick="calc()">Calculează</button>
+<button class="alt" onclick="clearForm()">Golește</button>
+<div id="out" class="res"></div>
+</div>
+<div class="card">
+<h2>2. Ce înseamnă, pe scurt</h2>
+<div class="note">
+<strong>CTR</strong> = views ÷ impresii. Câte din cei care au văzut thumbnail-ul au dat click.<br>
+<strong>Retenție</strong> = durata medie ÷ lungimea video. Cât la sută din video au văzut.<br>
+<strong>View Velocity</strong> (Gielen) = views de la abonați în 48h ÷ abonați. Câți la sută din abonați au intrat repede.<br>
+<strong>Sesiune</strong> = dacă după video-ul tău omul a mai stat pe YouTube. Nu se vede direct în Studio, doar din durata medie a sesiunii în Audience.
+</div>
+</div>
+</div>
+
+<!-- TAB 1 -->
+<div class="panel" id="p1">
+<div class="card">
+<h2>Cine pretinde că a descoperit algoritmul</h2>
+<table>
+<tr><th>Cine</th><th>Ce pretinde — în 5 cuvinte</th><th>Verificabil?</th></tr>
+
+<tr><td class="who">Google Research<br><span style="font-weight:400;color:#8b949e">2016, paper</span></td>
+<td class="claim">Două rețele: candidate generation + ranking. Cel mai puternic semnal = istoricul cu canalul. „Preferă conținut proaspăt, dar nu în detrimentul relevanței."</td>
+<td class="ver"><span class="tag t-real">REAL</span> citat direct</td></tr>
+
+<tr><td class="who">DPP / CIKM 2018<br><span style="font-weight:400;color:#8b949e">peer-reviewed</span></td>
+<td class="claim">Nu-ți dă 10 video-uri asemănătoare. Îți dă 3 diferite. Al treilea filtru, după ranking.</td>
+<td class="ver"><span class="tag t-real">REAL</span> paper public</td></tr>
+
+<tr><td class="who">Todd Beaupré<br><span style="font-weight:400;color:#8b949e">YouTube, oficial</span></td>
+<td class="claim">Watch time × satisfacție. Sondajele contează. Un video bun nu salvează canalul, unul slab nu-l pedepsește.</td>
+<td class="ver"><span class="tag t-real">REAL</span> oficial</td></tr>
+
+<tr><td class="who">Matt Gielen<br><span style="font-weight:400;color:#8b949e">Frederator → Netflix</span></td>
+<td class="claim">View velocity în 48h prezice 92%. Promovează CANALE, nu video-uri. Fereastră 1/2/7/30 zile. 15 semnale cu ponderi estimate.</td>
+<td class="ver"><span class="tag t-part">PARȚIAL</span> date reale, 1 canal</td></tr>
+
+<tr><td class="who">MatPat<br><span style="font-weight:400;color:#8b949e">Theorist Media</span></td>
+<td class="claim">Aceeași zonă: date + narațiune + consultanță plătită. Publică în video, nu în paper.</td>
+<td class="ver"><span class="tag t-part">PARȚIAL</span></td></tr>
+
+<tr><td class="who">„Algorithmic Experts"<br><span style="font-weight:400;color:#8b949e">paper academic</span></td>
+<td class="claim">Toți ăștia vând „<strong>algorithmic lore</strong>" — presupuneri reale, țesute în poveste. Iar povestea te face complice cu YouTube.</td>
+<td class="ver"><span class="tag t-real">REAL</span> publicat</td></tr>
+
+<tr><td class="who">Danny Why<br><span style="font-weight:400;color:#8b949e">„Claude Code a leak-uit algoritmul"</span></td>
+<td class="claim">Nu e ranking, e <strong>matching</strong>. Fiecare video are o „amprentă semantică". 4 declanșatori: cerere, fereastră de timp, trafic extern, rezonanță de sesiune.</td>
+<td class="ver"><span class="tag t-no">NU</span> AI-ul nu are acces</td></tr>
+
+<tr><td class="who">Wealthy Tent<br><span style="font-weight:400;color:#8b949e">blog, apr 2026</span></td>
+<td class="claim">6% CTR a bătut 10% CTR cu 400k views. Deci CTR nu contează. E „sistem de potrivire".</td>
+<td class="ver"><span class="tag t-no">NU</span> un singur caz</td></tr>
+
+<tr><td class="who">creatorrecon.com</td>
+<td class="claim"><strong>Nu există UN algoritm. Sunt 4:</strong> Home, Suggested, Search, Shorts. Fiecare cu semnalele lui. Toate trag spre „sesiune mai lungă".</td>
+<td class="ver"><span class="tag t-part">PARȚIAL</span> model rezonabil</td></tr>
+
+<tr><td class="who">prepublish.ai</td>
+<td class="claim">„Test care se extinde": arată la câțiva sute, apoi lărgește dacă rămân. <strong>Singurul care recunoaște:</strong> „nu e document YouTube, e model de lucru".</td>
+<td class="ver"><span class="tag t-real">ONEST</span> își recunoaște limita</td></tr>
+
+<tr><td class="who">Elias Thorne<br><span style="font-weight:400;color:#8b949e">carte pe Amazon</span></td>
+<td class="claim">„The 2026 Algorithm Code That Turns Any Channel Into a Million-View Machine — Reverse-Engineered, Proven, and Ready to Activate". 115 pagini, self-published.</td>
+<td class="ver"><span class="tag t-bs">VINDE</span> zero dovezi</td></tr>
+
+<tr><td class="who">STA 6<br><span style="font-weight:400;color:#8b949e">dev.to, nov 2026</span></td>
+<td class="claim">2.193 Shorts / 137 canale. ROC-AUC <strong>0,7768</strong>. Climax la t=0. Zero dead air (0,8s). −18 LUFS, crest 2,3–2,5. Loop 24–34s.</td>
+<td class="ver"><span class="tag t-real">CEL MAI SOLID</span> AUC + CI</td></tr>
+
+<tr><td class="who">Samin Yasar<br><span style="font-weight:400;color:#8b949e">HookLab</span></td>
+<td class="claim">A spart o unealtă de $360/an cu AI. Nu codul YouTube — <strong>datele publice</strong> + logică de outlier. Cod pe GitHub.</td>
+<td class="ver"><span class="tag t-real">REAL</span> cod public</td></tr>
+
+<tr><td class="who">RTXBurner25<br><span style="font-weight:400;color:#8b949e">r/NewTubers, sept 2026</span></td>
+<td class="claim">Micro-clustere. Algoritmul se bazează <strong>exclusiv pe graficul istoric</strong>. Canal nou = catch-22.</td>
+<td class="ver"><span class="tag t-no">NU</span> contrazis în thread</td></tr>
+
+<tr><td class="who">Alan Spicer<br><span style="font-weight:400;color:#8b949e">retention</span></td>
+<td class="claim">Benzi de retenție: &lt;5 min → 40–55%. 20+ min → 25–40%. Sub asta, problema e conținutul.</td>
+<td class="ver"><span class="tag t-part">PARȚIAL</span> euristică</td></tr>
+
+<tr><td class="who">Kyle Searcy<br><span style="font-weight:400;color:#8b949e">Midnight Prayer Retreat</span></td>
+<td class="claim">1.4K → 54K în 5 luni. A renunțat la „motivațional general" și a făcut <strong>un singur lucru</strong>: rugăciune + somn.</td>
+<td class="ver"><span class="tag t-real">REAL</span> canal verificabil</td></tr>
+
+<tr><td class="who">reneritchie<br><span style="font-weight:400;color:#8b949e">liaison YouTube</span></td>
+<td class="claim">YouTube <strong>nu urmărește</strong> dacă schimbi thumbnail-ul. Doar primește date noi. Unlisting nu scoate din istoric; ștergerea da.</td>
+<td class="ver"><span class="tag t-real">REAL</span> oficial</td></tr>
+
+<tr><td class="who">Todd Sherman<br><span style="font-weight:400;color:#8b949e">YouTube</span></td>
+<td class="claim">Shorts = motor complet separat. Nu trage long-formul în sus sau în jos.</td>
+<td class="ver"><span class="tag t-real">REAL</span> oficial</td></tr>
+
+<tr><td class="who">MrBeast team<br><span style="font-weight:400;color:#8b949e">Viewstats</span></td>
+<td class="claim">Nu spune că știe algoritmul. Vinde <strong>date publice</strong>: outlieri, istoric thumbnail, momentul. Asta e cinstit.</td>
+<td class="ver"><span class="tag t-real">REAL</span> fără pretenții</td></tr>
+
+<tr><td class="who">„YouTube Hustlers"<br><span style="font-weight:400;color:#8b949e">Discord, 319 membri</span></td>
+<td class="claim">„Behind-the-scenes algorithm tricks", „free viral niches".</td>
+<td class="ver"><span class="tag t-bs">VINDE</span> nimic</td></tr>
+
+<tr><td class="who">„9 conturi care dau like"<br><span style="font-weight:400;color:#8b949e">r/SmallYoutubers</span></td>
+<td class="claim">1.000 views → 10.000. O singură dată. Niciodată repetat.</td>
+<td class="ver"><span class="tag t-no">NU</span> anecdotă</td></tr>
+
+<tr><td class="who">ZeddTamo<br><span style="font-weight:400;color:#8b949e">r/PartneredYoutube</span></td>
+<td class="claim">„YouTube urăște upload-urile consistente. Lasă-le unlisted un timp." Toți ceilalți spun invers.</td>
+<td class="ver"><span class="tag t-no">NU</span> 1 vs toți</td></tr>
+
+<tr><td class="who">In2_the_dark<br><span style="font-weight:400;color:#8b949e">r/SmallYoutubers</span></td>
+<td class="claim">„Schimbă titlul, așteaptă 2 minute, vezi spike. Dacă nu — schimbă iar."</td>
+<td class="ver"><span class="tag t-no">NU</span> supersitție</td></tr>
+</table>
+<div class="note">Ordinea e de la „document public" la „vinde ceva". Nimeni de aici nu are codul din server — pentru că nu pleacă din datacenter.</div>
+</div>
+</div>
+
+<!-- TAB 2 -->
+<div class="panel" id="p2">
+<div class="card">
+<h2>Jurnalul tău de teste</h2>
+<div class="note" style="margin-bottom:12px">Se salvează în browser. Nu pleacă nicăieri. Exportă CSV când ai 10+ intrări.</div>
+<div class="grid">
+<div><label>Video (nume scurt)</label><input id="jname" placeholder="ex: v3 fara bifa"></div>
+<div><label>Impresii 48h</label><input id="jimp" type="number"></div>
+<div><label>Views 48h</label><input id="jviews" type="number"></div>
+<div><label>Bifă?</label><input id="jbifa" placeholder="DA / NU"></div>
+<div><label>Thumbnail</label><input id="jthumb" placeholder="A / B / C"></div>
+<div><label>Note</label><input id="jnote" placeholder="ce ai schimbat"></div>
+</div>
+<button onclick="addLog()">Adaugă</button>
+<button class="alt" onclick="expCSV()">Exportă CSV</button>
+<button class="alt" onclick="delLog()">Șterge tot</button>
+<div id="log"></div>
+</div>
+</div>
+
+<script>
+function tab(i,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('p'+i).classList.add('on');
+  if(i===2) drawLog();
+}
+
+function n(id){const v=parseFloat(document.getElementById(id).value);return isNaN(v)?null:v}
+
+function clearForm(){['imp','views','len','avd','subs','subviews'].forEach(i=>document.getElementById(i).value='');document.getElementById('out').innerHTML=''}
+
+function calc(){
+  const imp=n('imp'),views=n('views'),len=n('len'),avd=n('avd'),subs=n('subs'),sv=n('subviews');
+  if(!imp||!views||!len||!avd){document.getElementById('out').innerHTML='<div class="prio p1">Completează impresii, views, lungime și durata medie.</div>';return}
+
+  const ctr=views/imp*100;
+  const ret=avd/len*100;
+  const vv=subs? sv/subs*100 : null;
+  const lenMin=len/60;
+
+  let ctrC='r',ctrT='slab';
+  if(ctr>=6){ctrC='g';ctrT='foarte bun'} else if(ctr>=4){ctrC='g';ctrT='bun'} else if(ctr>=2){ctrC='y';ctrT='acceptabil'} else {ctrC='r';ctrT='slab'}
+
+  let retC='r',retT='slab';
+  let lo,hi;
+  if(lenMin<5){lo=40;hi=55} else if(lenMin<10){lo=35;hi=50} else if(lenMin<20){lo=30;hi=45} else {lo=25;hi=40}
+  if(ret>=hi){retC='g';retT='peste bandă'} else if(ret>=lo){retC='y';retT='în bandă'} else {retC='r';retT='sub bandă'}
+
+  let html='';
+  html+=`<div class="row"><span class="k">CTR</span><span class="v ${ctrC} big">${ctr.toFixed(2)}%</span></div>`;
+  html+=`<div class="row"><span class="k">CTR — verdict (bandă 2–10%)</span><span class="v ${ctrC}">${ctrT}</span></div>`;
+  html+=`<div class="row"><span class="k">Retenție</span><span class="v ${retC} big">${ret.toFixed(1)}%</span></div>`;
+  html+=`<div class="row"><span class="k">Retenție — bandă pentru ${lenMin.toFixed(1)} min (${lo}–${hi}%)</span><span class="v ${retC}">${retT}</span></div>`;
+  if(vv!==null){
+    const vc=vv>=15?'g':(vv>=7?'y':'r');
+    html+=`<div class="row"><span class="k">View Velocity (Gielen) — abonați intrați în 48h</span><span class="v ${vc} big">${vv.toFixed(1)}%</span></div>`;
+  }
+  html+=`<div class="row"><span class="k">Impresii per view</span><span class="v b">${(imp/views).toFixed(1)}</span></div>`;
+
+  html+='<div style="margin-top:20px"><div style="font-size:13px;color:#8b949e;margin-bottom:10px">CE SĂ FACI, ÎN ORDINE</div>';
+
+  const p=[];
+  if(ctr<3&&imp>800) p.push(['p1','<strong>Schimbă titlul + thumbnail-ul.</strong> CTR '+ctr.toFixed(1)+'% la '+imp+' impresii = oamenii te văd și nu dau click. Ăsta e primul lucru. YouTube nu re-testează, dar primește date noi.']);
+  if(ret<lo&&ctr>=3) p.push(['p1','<strong>Problema e în primele 30 de secunde.</strong> CTR bun ('+ctr.toFixed(1)+'%), dar pleacă la '+ret.toFixed(0)+'%. Taie intro-ul. Începe cu momentul cel mai bun.']);
+  if(ctr>=6&&ret<lo) p.push(['p2','<strong>Thumbnail-ul promite mai mult decât livrează.</strong> CTR mare, retenție mică. Nu e bine pe termen lung — satisfacția scade.']);
+  if(vv!==null&&vv<7&&subs>50) p.push(['p2','<strong>Abonații nu intră repede.</strong> Doar '+vv.toFixed(1)+'% în 48h. Gielen zice că asta prezice tot restul. Verifică ora publicării și notificările.']);
+  if(imp<800) p.push(['p3','<strong>Prea puține impresii ca să judeci.</strong> Sub 800, cifrele sunt zgomot. Fă 3 video-uri și compară.']);
+  if(ctr>=4&&ret>=lo) p.push(['p3','<strong>Cifrele sunt sănătoase.</strong> Nu schimba nimic. Problema, dacă există, e subiectul — nu ambalajul.']);
+  if(lenMin>12&&ret<35) p.push(['p2','<strong>Prea lung pentru cât ține.</strong> Taie la jumătate. Un video de 6 min cu 70% bate unul de 15 min cu 30%.']);
+  if(p.length===0) p.push(['p3','Nu am o problemă clară de semnalat. Verifică sesiunea: după video-ul tău, omul a mai stat pe YouTube?']);
+
+  p.forEach(x=>{html+=`<div class="prio ${x[0]}">${x[1]}</div>`});
+  html+='</div>';
+
+  html+='<div class="note">Regula: o singură variabilă per test. Altfel nu poți citi rezultatul. Sursa verdictelor: tabelul din tab-ul „Cine zice ce".</div>';
+
+  document.getElementById('out').innerHTML=html;
+}
+
+function getLog(){try{return JSON.parse(localStorage.getItem('ytlog')||'[]')}catch(e){return[]}}
+function saveLog(a){localStorage.setItem('ytlog',JSON.stringify(a))}
+
+function addLog(){
+  const a=getLog();
+  a.push({
+    name:document.getElementById('jname').value||'fara nume',
+    imp:document.getElementById('jimp').value,
+    views:document.getElementById('jviews').value,
+    bifa:document.getElementById('jbifa').value,
+    thumb:document.getElementById('jthumb').value,
+    note:document.getElementById('jnote').value,
+    date:new Date().toLocaleDateString('ro-RO')
+  });
+  saveLog(a);
+  ['jname','jimp','jviews','jbifa','jthumb','jnote'].forEach(i=>document.getElementById(i).value='');
+  drawLog();
+}
+
+function delLog(){if(confirm('Ștergi tot jurnalul?')){saveLog([]);drawLog()}}
+
+function drawLog(){
+  const a=getLog();
+  if(!a.length){document.getElementById('log').innerHTML='<div class="note">Nimic încă. Adaugă primul video.</div>';return}
+  let h='<table><tr><th>Data</th><th>Video</th><th>Bifă</th><th>Thumb</th><th>Impresii</th><th>Views</th><th>CTR</th><th>Note</th></tr>';
+  a.forEach(r=>{
+    const c=(r.imp&&r.views)?((r.views/r.imp)*100).toFixed(1)+'%':'—';
+    h+=`<tr><td>${r.date}</td><td>${r.name}</td><td>${r.bifa||'—'}</td><td>${r.thumb||'—'}</td><td>${r.imp||'—'}</td><td>${r.views||'—'}</td><td>${c}</td><td style="color:#8b949e">${r.note||''}</td></tr>`;
+  });
+  h+='</table>';
+  document.getElementById('log').innerHTML=h;
+}
+
+function expCSV(){
+  const a=getLog();
+  if(!a.length){alert('Jurnalul e gol.');return}
+  let c='data,video,bifa,thumbnail,impresii,views,ctr,note\n';
+  a.forEach(r=>{
+    const ctr=(r.imp&&r.views)?((r.views/r.imp)*100).toFixed(1):'';
+    c+=`${r.date},"${r.name}","${r.bifa||''}","${r.thumb||''}",${r.imp||''},${r.views||''},${ctr},"${(r.note||'').replace(/"/g,'""')}"\n`;
+  });
+  const b=new Blob(['\ufeff'+c],{type:'text/csv;charset=utf-8'});
+  const u=URL.createObjectURL(b);
+  const el=document.createElement('a');
+  el.href=u;el.download='jurnal-youtube.csv';el.click();
+  URL.revokeObjectURL(u);
+}
+
+drawLog();
+</script>
+</body>
+</html>
