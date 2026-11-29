@@ -6,6 +6,7 @@
 |---|---|---|---|
 **0** | **`TABEL-MARE.md`** | ⭐ **TOT pe scurt.** 25 secțiuni, fiecare cu verdict și sursă: titlu, thumbnail, tags, capitole, lungime, bifa, ștergere, Shorts, mituri | 15 KB |
 **1** | **`PLAN-CANAL-NOU.md`** | ⭐ **ce aș testa.** 90 de zile, ordinea testelor, toate grupurile cu link | 17 KB |
+**1b** | **`PRIVAT-SI-PROGRAMAT.md`** | ⭐ **privat / unlisted / programat / premieră** — care dă mai mult. + cum îți confirmi testele | 14 KB |
 **2** | `ALGORITM-YOUTUBE-TOATE-SURSELE.md` | sursele primare: hârtia Google 2016, brevetul, declarațiile oficiale, Reddit, GitHub, Telegram, Discord, HN, arXiv | 22 KB |
 **3** | `TEORII-SI-PARERI.md` | ce zic oamenii că au descoperit — inclusiv teoriile false, cu verdicte | 27 KB |
 **4** | `DESCOPERIRI.md` | experimente cu cifre: bifa abonați (3k vs 10M), A/B testing, canal vechi vs nou, restricted mode | 29 KB |
