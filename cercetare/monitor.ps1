@@ -73,6 +73,12 @@ $cfgSurse = @(
     # --- ANUNTURI OFICIALE (RSS)
     @{ N='Blog YouTube';          T='rss'; U='https://blog.youtube/rss/' }
     @{ N='SearchEngineJournal';   T='rss'; U='https://www.searchenginejournal.com/feed/' }
+
+    # --- TELEGRAM canale publice (se pot citi prin preview-ul t.me/s/)
+    @{ N='TG algrowww';        T='tg'; U='https://t.me/s/algrowww_official' }
+    @{ N='TG TubeCrack';       T='tg'; U='https://t.me/s/TubeCrack8' }
+    @{ N='TG technicalisrar';  T='tg'; U='https://t.me/s/technicalisrar' }
+    @{ N='TG YouTubegrowthtips'; T='tg'; U='https://t.me/s/YouTubegrowthtips' }
 )
 
 $cfgCheie = @(
@@ -247,6 +253,46 @@ function Ia-Arxiv {
     Start-Sleep -Seconds 3
 }
 
+function Ia-Telegram {
+    param($sursa)
+    try {
+        $resp = Invoke-WebRequest -Uri $sursa.U -TimeoutSec 30 -UseBasicParsing
+        $html = $resp.Content
+
+        # semn clar ca e canal privat / inexistent
+        if ($html -match 'tgme_page_context_link|"tgme_page_extra"') {
+            Scrie-Log ('TGP  ' + $sursa.N + ' :: canal fara preview public (privat)')
+            return
+        }
+
+        # fiecare mesaj are un div cu data-post="nume/123"
+        $bucati = [regex]::Matches($html, 'data-post="([^"]+)"[\s\S]{0,4000}?<div class="tgme_widget_message_text[^"]*"[^>]*>([\s\S]{0,3000}?)</div>')
+        if ($bucati.Count -eq 0) {
+            Scrie-Log ('TGP  ' + $sursa.N + ' :: 0 postari (pagina goala sau alt format)')
+            return
+        }
+        $cate = 0
+        foreach ($m in $bucati) {
+            $postId = $m.Groups[1].Value
+            $text   = $m.Groups[2].Value
+            $text   = [regex]::Replace($text, '<br\s*/?>', ' ')
+            $text   = [regex]::Replace($text, '<[^>]+>', ' ')
+            $text   = [System.Net.WebUtility]::HtmlDecode($text)
+            $text   = Curata-Text $text
+            if ([string]::IsNullOrWhiteSpace($text)) { continue }
+            if ($text.Length -lt 25) { continue }
+            $url  = 'https://t.me/' + $postId
+            $data = (Get-Date).ToString('yyyy-MM-dd')
+            Adauga $sursa.N $text $url $data 'postare Telegram'
+            $cate++
+            if ($cate -ge 25) { break }
+        }
+        Scrie-Log ('OK   ' + $sursa.N + ' :: ' + $cate + ' postari')
+    } catch {
+        Scrie-Log ('FAIL ' + $sursa.N + ' :: ' + $_.Exception.Message)
+    }
+}
+
 function Ia-Rss {
     param($sursa)
     try {
@@ -340,6 +386,7 @@ function Fa-Scan {
             'hn'     { Ia-HN $s }
             'arxiv'  { Ia-Arxiv $s }
             'rss'    { Ia-Rss $s }
+            'tg'     { Ia-Telegram $s }
             default  { Scrie-Log ('SKIP ' + $s.N) }
         }
         Start-Sleep -Milliseconds 1200
@@ -488,6 +535,7 @@ if ($Status) {
         Write-Host ''
     }
     Write-Host ('    Surse monitorizate: ' + $cfgSurse.Count)
+    Write-Host ('    Din care Telegram  : ' + @($cfgSurse | Where-Object { $_.T -eq 'tg' }).Count + ' canale publice')
     Write-Host ('    Versiune          : ' + $cfgVersiune)
     Write-Host ''
     exit 0
