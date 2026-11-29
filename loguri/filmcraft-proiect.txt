@@ -1,0 +1,4 @@
+PROIECT.xml : OK - a stat 22s deschis
+PROIECT-PREMIERE.xml : OK - a stat 22s deschis
+FilmCraft: V1 enabled= | V2 enabled=FALSE
+Premiere : V1 enabled= | V2 enabled=

@@ -1,0 +1,15 @@
+TRACK-URI VIDEO: 4
+TRACK-URI AUDIO: 4
+  V1 : 3 clipuri -> plan_001
+  V2 : 1 clipuri -> 
+  V3 : 1 clipuri -> 
+  V4 : 2 clipuri -> [M] subtitle - Bem PAM PAM
+  A1 : 
+  A2 : 
+  A3 : 
+  A4 : SFX 01 impact (8)
+pathurl: True
+A4 clipuri (SFX separate): 3
+  primul: SFX 01 impact (8)
+markere pe beat: 9
+felii wav pe disc: 3

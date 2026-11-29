@@ -1,0 +1,6 @@
+OK    <pathurl>
+OK    <timebase>
+OK    <width>
+OK    clipitem
+OK    samplerate
+XML VALID

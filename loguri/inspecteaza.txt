@@ -1,0 +1,41 @@
+
+================================================================
+  ANALIZA VIDEO
+================================================================
+
+  fisier      : t.mp4
+  durata      : 0:00:04
+  rezolutie   : 640x360 @ 25 fps
+  codec       : h264 (?)  0 kbps
+  audio       : None None Hz None canale
+
+  detectez taieturi (prag 0.45) ...
+  taieturi    : 0
+  pe minut    : 0.0
+
+  analizez audio ...
+  volum mediu : - dB
+  volum max   : - dB
+  pauze >1s   : 0
+
+  primele 10 taieturi:
+
+  EDL      : t.edl  (1 planuri)
+  FCP XML  : t.xml
+  markere  : t-markere.csv
+  capitole : t-capitole.txt
+
+  RAPORT HTML : t-raport.html
+  deschide-l in browser.
+
+================================================================
+
+EXIT=0
+
+Name  Length
+----  ------
+t.edl    147
+t.mp4   5004
+t.xml   1877
+
+
