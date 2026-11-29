@@ -1,8 +1,0 @@
-  PROIECT FilmCraft : an\PROIECT.xml
-  PROIECT Premiere  : an\PROIECT-PREMIERE.xml
-  RAPORT  : an\PROIECT.md
-  3 planuri | 4 track-uri video | 4 track-uri audio
-  3 sunete separate pe A4 | 6 markere pe beat | stem-uri: original, vocals, music, effects
-EXIT=0
-XML: 7595 bytes
-MD : 2187 bytes

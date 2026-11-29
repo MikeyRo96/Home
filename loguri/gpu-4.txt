@@ -1,0 +1,23 @@
+  rea-video: patch memorie audio instalat (_nv_patch_median.py)
+  rea-video: PATCH cadre - 1.6 GB -> ~200 MB (compresie in memorie)
+  rea-video: PATCH GPU - stem-uri + OCR pe placa video
+  rea-video: patch viteza instalat (decodare GPU cand e posibil)
+patch: True
+stems: return ort.InferenceSession(str(ensure_model()), sess_options=so, providers=_gpu_providers())
+stems: return ort.InferenceSession(str(ensure_model(force=True)), sess_options=so, providers=_gpu_providers())
+stems: voc, inst = _separate_gpu(mix)
+stems: def _gpu_batch():
+stems: # 1660 Super are 6 GB; daca nu incap, _separate_gpu injumatateste pana merge.
+stems: return max(1, int((_os2.getenv("REA_GPU_BATCH") or "8")))
+stems: def _separate_gpu(mix):
+stems: b = _gpu_batch()
+stems: def _gpu_providers():
+effects: session = ort.InferenceSession(str(model), so, providers=_gpu_providers())
+effects: from .stems import _gpu_providers
+overlay: # care rapidocr e instalat: cel vechi vrea "det_use_cuda",
+overlay: # rapidocr 3 vrea "Det.use_cuda". Cheia gresita = TypeError = OCR mort.
+overlay: for _k in ("det_use_cuda", "cls_use_cuda", "rec_use_cuda"):
+overlay: for _k in ("Det.use_cuda", "Cls.use_cuda", "Rec.use_cuda"):
+verificare: OK - nimic rupt
+IMPORT features OK, frames = _LazyFrames
+provideri ALESI: ['CPUExecutionProvider']

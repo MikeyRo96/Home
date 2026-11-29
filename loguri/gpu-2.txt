@@ -1,0 +1,20 @@
+versiune: 1.24.4
+provideri: ['TensorrtExecutionProvider', 'CUDAExecutionProvider', 'CPUExecutionProvider']
+nvidia: Traceback (most recent call last):
+nvidia:   File "<string>", line 1, in <module>
+nvidia:   File "<frozen ntpath>", line 277, in dirname
+nvidia:   File "<frozen ntpath>", line 241, in split
+nvidia: TypeError: expected str, bytes or os.PathLike object, not NoneType
+  nvidia-cublas-cu12       12.9.2.10
+  nvidia-cuda-nvrtc-cu12   12.9.86
+  nvidia-cuda-runtime-cu12 12.9.79
+  nvidia-cudnn-cu12        9.28.1.4
+  nvidia-cufft-cu12        11.4.1.4
+  nvidia-nvjitlink-cu12    12.9.86
+  onnxruntime-gpu          1.24.4
+DLL: C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\nvidia\cublas\bin -> cublas64_12.dll, cublasLt64_12.dll
+DLL: C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\nvidia\cuda_nvrtc\bin -> 
+DLL: C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\nvidia\cuda_runtime\bin -> 
+DLL: C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\nvidia\cudnn\bin -> 
+DLL: C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\nvidia\cufft\bin -> 
+DLL: C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages\nvidia\nvjitlink\bin -> 

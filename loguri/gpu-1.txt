@@ -1,0 +1,7 @@
+python: Python 3.12.10
+onnxruntime-gpu: 33s
+nvidia-cuda-runtime-cu12==12.9.79 : exit=0
+nvidia-cublas-cu12==12.9.2.10 : exit=0
+nvidia-cufft-cu12==11.4.1.4 : exit=0
+nvidia-cudnn-cu12==9.28.1.4 : exit=0
+CUDA pachete: 76s
