@@ -4,6 +4,7 @@
 
 | # | Fișier | Ce e | Mărime |
 |---|---|---|---|
+**⚖️** | **`DOCUMENTE-NEPUBLICATE.md`** | 🔥 **documente de instanță.** Scurgerea 14.014 atribute (0 ponderi). Curtea: "algorithms = trade secret". Google a șters dovezile 24h. 950 p. whistleblower | 16 KB |
 **💸** | **`TOT-GRATIS.md`** | 🆓 **numai gratis.** 3 paper-uri CC BY 4.0 + 7 dataset-uri CC0 + 11 repo MIT + site-uri. Licențe verificate prin API | 17 KB |
 **📋** | **`REZUMAT-TOTAL.md`** | ⭐ **TOT PE SCURT.** Ce am descoperit, toate fișierele, ce să faci în 7 pași, cifrele, miturile | 10 KB |
 **🛠️** | **`../unelte/CALCULATOR.html`** | ⭐ **DUBLU-CLICK.** Calculator offline: cifrele tale → ce să faci. + 23 de surse etichetate + jurnal de teste | 19 KB |
