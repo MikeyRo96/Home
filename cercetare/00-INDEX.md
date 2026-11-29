@@ -1,0 +1,45 @@
+# CERCETARE ALGORITM YOUTUBE — index
+
+6 fișiere. În ordinea în care le citești.
+
+| # | Fișier | Ce e | Mărime |
+|---|---|---|---|
+**1** | **`PLAN-CANAL-NOU.md`** | ⭐ **începe aici.** Ce aș testa pe un canal nou, cum, în 90 de zile. + toate grupurile cu link | 17 KB |
+**2** | `ALGORITM-YOUTUBE-TOATE-SURSELE.md` | sursele primare: hârtia Google 2016, brevetul, declarațiile oficiale, Reddit, GitHub, Telegram, Discord, HN, arXiv | 22 KB |
+**3** | `TEORII-SI-PARERI.md` | ce zic oamenii că au descoperit — inclusiv teoriile false, cu verdicte | 27 KB |
+**4** | `DESCOPERIRI.md` | experimente cu cifre: bifa abonați (3k vs 10M), A/B testing, canal vechi vs nou, restricted mode | 29 KB |
+**5** | `LUNGIME-VIDEO.md` | „cu cât mai mic, cu atât mai bine?" — matematica watch time vs retention | 16 KB |
+**6** | `ZONE-INCHISE.md` | ușile închise: Discord, Telegram privat, Reddit restricted + protocolul de întrebare | 11 KB |
+
+---
+
+## Pe scurt — ce iese din toate
+
+**Ce e ADEVĂRAT (confirmat de YouTube sau de hârtie):**
+- Algoritmul = 2 etape: candidate generation → ranking
+- Obiectiv = **expected watch time**, nu CTR
+- „Valued watch time" = doar vizionări de 4–5 stele
+- Shorts = sistem separat
+- Nu există ponderi fixe
+- Tags = doar pentru greșeli de ortografie
+- Frecvența de upload = zero corelație cu views
+- Testul de thumbnail rulează 2 săptămâni
+- YouTube experimentează pe canalul tău (Content Liaison)
+
+**Ce e FALS dar toți cred:**
+- „8 minute" = regulă de algoritm (e despre reclame)
+- „Primele 24h decid tot"
+- „Tags aduc views"
+- „Consistența e factor de ranking"
+- „Unlisted → public resetează algoritmul"
+- „Un angajat se uită la fiecare video"
+
+**Ce e DISCUTABIL (dovezi în ambele sensuri):**
+- Bifa de abonați (3k vs 10M) — real pentru unii, zero pentru alții
+- Lungimea (6 vs 20 min) — depinde de nișă
+- Shadowban — mii de mărturii, zero dovezi
+- „Trust score" — mecanism real, nume inventat
+
+**Regula care rezistă la toate:**
+> Fă video-ul cât de lung trebuie să fie ca să fie interesant. Nici un minut mai mult.
+> Apoi testează **o singură variabilă**, cu **minimum 3 video-uri per variantă**, și notează la **48h**.
