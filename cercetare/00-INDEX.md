@@ -4,6 +4,7 @@
 
 | # | Fișier | Ce e | Mărime |
 |---|---|---|---|
+**💸** | **`TOT-GRATIS.md`** | 🆓 **numai gratis.** 3 paper-uri CC BY 4.0 + 7 dataset-uri CC0 + 11 repo MIT + site-uri. Licențe verificate prin API | 17 KB |
 **📋** | **`REZUMAT-TOTAL.md`** | ⭐ **TOT PE SCURT.** Ce am descoperit, toate fișierele, ce să faci în 7 pași, cifrele, miturile | 10 KB |
 **🛠️** | **`../unelte/CALCULATOR.html`** | ⭐ **DUBLU-CLICK.** Calculator offline: cifrele tale → ce să faci. + 23 de surse etichetate + jurnal de teste | 19 KB |
 **🔍** | **`CINE-STIE-CODUL.md`** | 🔬 **cine pretinde că știe codul.** Granița client/ranking. Gielen, MatPat, STA 6, critica academică. Toate site-urile, toate grupurile | 32 KB |
