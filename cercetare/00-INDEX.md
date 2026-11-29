@@ -1,6 +1,6 @@
 # CERCETARE ALGORITM YOUTUBE — index
 
-18 fișiere. În ordinea în care le citești.
+19 fișiere. În ordinea în care le citești.
 
 | # | Fișier | Ce e | Mărime |
 |---|---|---|---|
@@ -9,6 +9,7 @@
 **📋** | **`REZUMAT-TOTAL.md`** | ⭐ **TOT PE SCURT.** Ce am descoperit, toate fișierele, ce să faci în 7 pași, cifrele, miturile | 10 KB |
 **🛠️** | **`../unelte/CALCULATOR.html`** | ⭐ **DUBLU-CLICK.** Calculator offline: cifrele tale → ce să faci. + 23 de surse etichetate + jurnal de teste | 19 KB |
 **🗄️** | **`ARHIVE-SI-ACUM.md`** | 🕰️ **ARHIVE + ACUM.** 14 arhive gratis (Filmot, GhostArchive, Wayback, Common Crawl). Istoria 2005→2026 cu sursă. Cum zice oficialul că merge ACUM: 8 semnale, 80 mld, 5 schimbări 2026. 20 credințe → verdict. Ce e inventat pe site-uri | 28 KB |
+**🧠** | **`DEDUCTIE-SI-PLAN.md`** | 🎯 **CE AȘ FACE EU, DE LA ZERO.** Cum funcționează dedus (7 propoziții + 10 deducții). Plan canal nou 0→90 zile. Pariurile mele fără dovadă. Unde NU sunt sigur. 6 cifre de verificare | 31 KB |
 **🔍** | **`CINE-STIE-CODUL.md`** | 🔬 **cine pretinde că știe codul.** Granița client/ranking. Gielen, MatPat, STA 6, critica academică. Toate site-urile, toate grupurile | 32 KB |
 **⭐** | **`PLANUL-MEU.md`** | 🎯 **îNCEPE AICI dacă vrei să faci ceva.** Ce aș face eu, cu cost, risc și verdict. + GitHub real + grupuri adânci | 28 KB |
 **000** | **`GRUPURI-SI-CE-NU-SE-SPUNE.md`** | 🔒 **fără verdict.** Grupuri private + ce se spune doar anonim. Contradicțiile, puse față în față | 26 KB |
