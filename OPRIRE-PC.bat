@@ -136,7 +136,7 @@ param(
     [switch]$Test
 )
 
-$cfgVersiune = 'v15'
+$cfgVersiune = 'v16'
 $ErrorActionPreference = 'SilentlyContinue'
 
 $cfgTask     = 'OprirePC-Nou'
@@ -192,6 +192,8 @@ public static class IdleProbe {
 }
 
 function CalcInactivSec {
+    # Merge si cu monitorul stins si cu PC-ul in sleep: GetLastInputInfo citeste
+    # ultima interactiune a ta din sesiunea Windows, nu starea ecranului.
     if (-not $calcSenzorOk) { return -1 }
     try {
         $calcSec = [double][IdleProbe]::Seconds()
@@ -478,9 +480,13 @@ if ($Install) {
         $calcTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(2) `
                         -RepetitionInterval (New-TimeSpan -Minutes 5) `
                         -RepetitionDuration (New-TimeSpan -Days 3650) -ErrorAction Stop
+        # -WakeToRun: daca PC-ul a adormit totusi, task-ul il trezeste, verifica
+        # si opreste. Fara asta, un PC adormit ramanea adormit la nesfarsit
+        # (sleep = consum, nu oprire). NU -StartWhenAvailable: ala ar rula un task
+        # ratat la orice trezire (ex. la 08:00 cand te asezi) si ar opri atunci.
         $calcSetari = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
                         -ExecutionTimeLimit (New-TimeSpan -Minutes 10) `
-                        -MultipleInstances IgnoreNew -Hidden -ErrorAction Stop
+                        -MultipleInstances IgnoreNew -Hidden -WakeToRun -ErrorAction Stop
         Register-ScheduledTask -TaskName $cfgTask -Action $calcActiune -Trigger $calcTrigger `
                         -Settings $calcSetari -RunLevel Highest -Force -ErrorAction Stop | Out-Null
         Pas 'ok'
@@ -509,6 +515,10 @@ if ($Install) {
     } elseif ($calcStea -eq 0) {
         Pas 'somnul e deja oprit - il las asa'
         $calcSomn = 'somn oprit (deja)'
+    } elseif ($calcStea -gt ($cfgMaxOre * 60)) {
+        Pas ('somnul e la {0} min - peste regula mea de {1} h. Pot sa-l las, dar il opresc ca sa fie sigur.' -f [int]$calcStea, $cfgMaxOre)
+        & powercfg.exe /change standby-timeout-ac 0 2>$null
+        $calcSomn = ('somn era {0} min - oprit' -f [int]$calcStea)
     } elseif ($calcStea -gt ($cfgIdleMin + 5)) {
         Pas ('somnul e la {0} min - mai mare decat ale mele {1} + 5. Il las NESCHIMBAT.' -f [int]$calcStea, $cfgIdleMin)
         $calcSomn = ('somn {0} min (lasat asa)' -f [int]$calcStea)
