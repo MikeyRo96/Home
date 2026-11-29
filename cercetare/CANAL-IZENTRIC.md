@@ -23,7 +23,7 @@
 **SUPER CITY RAPID** | 6:14 | 169 | 1,9 | 27 |
 
 **Total long:** 4.372 views · **media: 486** · **min 169 / max 1.200**
-**Media = 0,36 views per abonat.** Adică **nici 4 din 10 abonați** nu au dat click pe un video mediu.
+**Media = 0,36 views per abonat.** ⚠️ **NU e metrică de algoritm** — vezi 🔧 Greșeala 1.
 
 ## 1.2 Shorts (7)
 
@@ -38,18 +38,18 @@
 **UITĂ-TE LA PĂMÂNT** | **33** |
 
 **Total Shorts:** 10.376 · **media: 1.482** · **max: 4.800**
-**Shorts mediu = 1,10 views/abonat** — de **3× mai mult** decât long-form-ul.
+**Shorts mediu = 1,10 views/abonat** — ⚠️ **nu e metrică de algoritm.** Vezi 🔧
 
 ## 1.3 Cifrele care contează
 
 | Măsurătoare | Valoare | Ce înseamnă |
 |---|---|---|
 Total views / abonați | **14,8** | Audiența a văzut ~1 video din 2, în 3 luni |
-Videouri lungi peste 2× abonații | **0 din 9** | **Niciunul** n-a spart bula |
+Videouri peste 2× media | **2 din 9** | COSTUM II 2,5× · POKECITY Ep.1 2,1× |
 Cel mai bun long | **0,89× abonații** | Sub nivelul de „self-sustaining" |
 Cel mai bun Short | **3,6× abonații** | **1 videoclip** a spart bula. Ăla e tot |
-Scădere POKECITY Ep.1→Ep.2 | **−51%** | Serialul **a scăzut la jumătate** din episodul 2 |
-Corelație lungime ↔ views (long) | **r = +0,68** | Aproape zero. **Lungimea nu decide nimic** |
+| Scădere POKECITY Ep.1→Ep.2 | **−26%** | pe views/minut. −51% e brut (35 min vs 24 min) |
+| Corelație lungime ↔ views (long) | **r = +0,68** | **POZITIVĂ**: lung ≈ mai multe views. n=9 |
 
 ---
 
@@ -94,7 +94,7 @@ PRIMUL LIVE DIN NOUL SKINCRAFT | Nocivanu' | **22.496** |
 | | Long | Shorts |
 |---|---|---|
 Medie | 486 | **1.482** |
-views/abonat | 0,36 | **1,10** |
+| views/abonat | 0,36 ⚠️ | 1,10 ⚠️ |  ← **nu e metrică de algoritm**
 Max | 1.200 (0,89×) | **4.800 (3,6×)** |
 
 **🔷 De ce:** Shorts-ul **nu cere audiență preexistentă**. E pushed în feed, se judecă în 2 secunde, și **merge sau nu merge** — indiferent cine ești. Long-form-ul cere **pool de vieweri**, pe care nu îl ai.
@@ -102,7 +102,7 @@ Max | 1.200 (0,89×) | **4.800 (3,6×)** |
 **⇒ Deci:** Shorts-ul e **singurul tău motor care merge**. Nu e „canal de Shorts" — e **canalul care trebuie să folosească Shorts ca intrare**.
 
 ## 🟡 2.5 Serialul a murit la episodul 2
-**POKECITY Ep.1 = 1K → Ep.2 = 491. −51%.**
+**POKECITY Ep.1 = 1K → Ep.2 = 491.** Brut −51%. **Dar pe minut: 27,9 → 20,5 = −26%.**
 
 **🔷 Ce înseamnă:** nu s-a compus nimic între episoade. Oamenii care au văzut Ep.1 **nu s-au întors**.
 **Două cauze posibile, și nu știu care e:**
@@ -135,7 +135,7 @@ TATAL STRICT 99 NIGHTS ... SISTER SAMMY VIKTORIA V
 
 ## ⚪ 2.8 Lucruri bune (să nu le strici)
 - **Thumbnail-uri + titluri** cu majuscule + emoji: consecvente, recognoscibile
-- **Durata**: 6–36 min, variată — corect, **lungimea nu decide** (r = +0,68)
+- **Durata**: 6–36 min, variată — ✅ **r = +0,68**: lung ≈ mai bine, nu mai rău
 - **End screens/playlist** există
 - **Identitate vizuală** există
 - **Nu ai șters video-uri** (bun — vezi `PLANUL-MEU.md`)
@@ -185,11 +185,11 @@ TATAL STRICT 99 NIGHTS ... SISTER SAMMY VIKTORIA V
 | Temă | Cerere | Fără Nociv | Dovadă | Rezistență | TOTAL |
 |---|---|---|---|---|---|
 **SuperCity** | 2 | **0** | 2 (4 video-uri, dar max 382) | 2 | **6** |
-**POKECITY** | 2 | 1 | 1 (−51% la Ep.2) | 2 | **6** |
+**POKECITY** | 2 | 1 | 1 (−26% pe minut) | 2 | **6** |
 **Shorts „momente"** | 3 | **3** | **3 (4.800)** | 3 | **12** |
 **SkinCraft nostalgie** | 2 | 1 | **3 (4.800)** | 1 | **7** |
 
-**⇒ Rezultatul, după cifrele mele: 🥇 SHORTS-urile câștigă detașat.**
+**⇒ ATENȚIE: scorul e pe views. La MONETIZARE, Shorts nu contează. Vezi 🔧 Greșeala 5.**
 
 ### 4.2 Deci ce fac: **canalul devine, 90 de zile, un canal de SHORTS**
 
@@ -356,7 +356,7 @@ DUPĂ 2 SĂPTĂMÂNI
 |---|---|---|---|
 **1** | Media Shorts după 30 zile | **>1.482** | scade → formula nu ține |
 **2** | Cel puțin 1 Short peste 3.000 | **da** | 0 → a fost noroc, nu mină |
-**3** | Views/abonat pe long | **crește peste 0,36** | plat → poziționarea nu s-a schimbat |
+**3** | Views/minut pe long | **crește** | plat → formula nu ține |
 **4** | POKECITY Ep.3 (dacă îl fac) | **>491** | scade iar → serialul e mort |
 **5** | % din „Suggested" | **crește** | 0 → doar Shorts feed, nu recomandări |
 **6** | Impressions per video | **cresc** de la lună la lună | stagnează → etapa 1 nu te găsește |
@@ -365,6 +365,152 @@ DUPĂ 2 SĂPTĂMÂNI
 - sub **1.000 impresii** = nu tragi concluzie
 - **1 Short** = anecdotă
 - diferență de CTR sub **1 punct** = zgomot
+
+---
+
+---
+
+# 🔧 CORECTURĂ — 5 greșeli de-ale mele, corectate
+
+> **Tu ai zis:** „dacă era vorba de Nociv și video-urile alea prindeau". **Ai dreptate.** Am mers prea repede la „poziționare" și am trecut peste cifrele care **contrazic** ce spusesem.
+
+## ❌ GREȘEALA 1: am spus „Shorts mediu = 3x long". GREȘIT.
+
+| | Calcul | Corect |
+|---|---|---|
+Am spus | long mediu 486 | — |
+Real | long = **4.372** · Shorts = **10.376** | — |
+**Raport** | — | **2,37x**, nu 3x |
+**Pe durată** | 30 sec x 1.482 vs 20 min x 486 | **long-ul câștigă de 13x la minute** |
+
+**Și încă ceva, care contează enorm:**
+
+**✅ YouTube: views/abonat NU e metrică.** Algoritmul numără **watch time per impresie** (Covington 2016), nu „câți abonați au dat click". Deci comparația mea „0,36 vs 1,10 views/abonat" **nu spune nimic despre algoritm**. Spune doar despre **audiența care te urmărește deja**.
+
+**Ce e valid:** Shorts **îți găsește oameni noi** (feed-ul). Long **convertește** (watch time). **Sunt unelte diferite, nu alternative.**
+
+## ❌ GREȘEALA 2: „0 din 9 au spart bula" — definit prost.
+
+**Am folosit pragul 2x abonații.** Dar `views/abonat` **nu e o măsură a succesului**.
+
+**Corect:** pragul e **media canalului**, nu abonații.
+
+| Video | Views | vs media (486) |
+|---|---|---|
+COSTUM II | **1.200** | **2,5x** |
+POKECITY Ep.1 | **1.000** | **2,1x** |
+POKECITY Ep.2 | 491 | 1,01x |
+HIDE&SEEK | 382 | 0,79x |
+BAZA | 312 | 0,64x |
+LUCKY BLOCK | 306 | 0,63x |
+MAFIA | 276 | 0,57x |
+FANTOMA | 236 | 0,49x |
+RAPID | 169 | 0,35x |
+
+**⇒ Deci: 2 din 9 au spart bula, nu 0.** Și unul dintre ele e **cel mai mare long al canalului** — și e **FĂRĂ Nociv**.
+
+## ❌ GREȘEALA 3: „−51% la POKECITY" — comparație nedreaptă.
+
+POKECITY Ep.1 = **35:53**. Ep.2 = **24:00**. **Am comparat timp diferit.**
+
+| | Ep.1 | Ep.2 | Δ corect |
+|---|---|---|---|
+Views | 1.000 | 491 | −51% |
+Views/minut | **27,9** | **20,5** | **−26%** |
+
+**⇒ Serialul a scăzut cu 26%, nu cu 51%.** Tot e o scădere. Dar **nu e prăbușire**.
+
+## ❌ GREȘEALA 4: am spus „lungimea nu decide nimic (r = +0,68)". CONTRADICȚIE.
+
+**r = +0,68 înseamnă: video MAI LUNG ≈ MAI MULTE views.**
+
+**Am citit cifra invers.** Și am scris „corelație aproape zero" când era **+0,68**.
+
+**Corect:** corelația e **pozitivă, moderat-puternică**. Pe **n = 9** și confundată cu „episoade de serial". **Nu e dovadă. Dar direcția e: lung = mai bine, nu mai rău.**
+
+## ❌ GREȘEALA 5 (cea mare): am spus „Shorts-first". **Nu se poate monetiza așa.**
+
+**Pragul YPP: 1.000 abonați + 4.000 ore publice SAU 10M views Shorts / 90 zile.**
+
+| | Valoare | Verdict |
+|---|---|---|
+Abonați | 1.350 | ✅ **depășit** |
+10M Shorts / 90 zile | la 1.482 mediu = **6.748 Shorts** | ❌ **imposibil** |
+**4.000 ore** | din **long-form doar** | ⛔ **singura cale reală** |
+
+**Shorts-ul NU contează la cele 4.000 de ore.**
+
+### De cât are nevoie, de fapt
+
+| Retenție | Min/view | Ore acum | Lipsesc | Views | Videouri | Timp |
+|---|---|---|---|---|---|---|
+**25%** (pesimist) | 4,4 | 323 | 3.677 | 49.733 | 102 | **34 luni** |
+**40%** (realist) | 7,1 | 517 | 3.483 | 29.444 | 61 | **20 luni** |
+**55%** (optimist) | 9,8 | 711 | 3.289 | 20.221 | 42 | **14 luni** |
+
+**⇒ Concluzie: canalul e blocat pe LONG, chiar dacă Shorts-ul aduce views.** Și la ritmul actual (1 video / 10 zile) **nu ajunge în 2 ani**.
+
+**⇒ Deci planul meu „Shorts-first" era greșit ca strategie de monetizare.** Shorts = **intrare**. Long = **singura ieșire**.
+
+---
+
+# 🔥 CORECTAREA CEA MAI IMPORTANTĂ — TESTUL NOCIV A FOST DEJA RULAT
+
+**Nu trebuie să pariez. Cifrele sunt deja pe canal.**
+
+**Long-form, cu durata controlată (views per minut de video):**
+
+| | n | Medie views/min | Valori |
+|---|---|---|---|
+**CU Nociv** | 7 | **24,0** | 14,9 · 18,7 · 20,5 · 25,9 · 27,1 · 27,9 · 33,2 |
+**FĂRĂ Nociv** | 2 | **39,0** | 18,1 · **60,0** |
+
+**+63% fără el.** Și **cel mai bun long al canalului e fără el.**
+
+**⇒ Semnalul supraviețuiește** chiar când controlezi durata — asta elimină explicația „video-urile lungi merg mai bine".
+
+**DAR, fără să te mint:**
+
+| | |
+|---|---|
+**n = 2** | doi oameni nu fac statistică |
+**Confundat** | cele 2 „fără" sunt **serii proprii** (costum, lucky block), nu „același tip de video fără invitat" |
+**Poate fi** | „nu e Nociv" **sau** „serialele proprii sunt mai bune" |
+
+**⇒ Nu e dovadă. E DIRECTIE. Dar e o direcție pe care tu ai intuit-o înainte să o calculez.**
+
+**Ce face un om cinstit cu asta:** nu spune „am dovedit". Spune **„testul e deja pe canal, hai să-l facem curat"**:
+
+```
+Test curat, 6 video-uri, 2 luni:
+  3 video-uri CU invitat (SuperCity, aceeași formulă)
+  3 video-uri FĂRĂ invitat (serial propriu, aceeași formulă)
+  Toate ~20 min. Citesc views/minut, nu views.
+  Dacă diferența ține la n=3 vs n=3 → ai dovada TA.
+```
+
+**Și întrebarea ta, în forma corectă, e:**
+> **„Dacă ar fi să mă uit la un video, m-aș uita pentru el — sau pentru Nociv?"**
+>
+> Cifrele de până acum zic: **pentru el.** Și asta nu e insultă, e **o problemă de produs** — și se rezolvă.
+
+---
+
+# 🎯 CE AȘ FACE ACUM (versiunea corectată)
+
+| # | Ce | De ce |
+|---|---|---|
+**1** | **Long-form rămâne obligatoriu** — 4.000 de ore | Shorts nu contează la ore. Fără long, nu există monetizare |
+**2** | **Shorts = intrare, nu canal** | aduc oameni noi. **Nu aduc ore** |
+**3** | **Ritmul e problema #1** — 1 video / 10 zile | la ritmul ăsta: **14–34 luni** până la monetizare |
+**4** | **Crește de la 1/10 zile la 2/săptămână** | singura variabilă care schimbă **calendarul** |
+**5** | **Testul Nociv, dar curat** — 3 vs 3 | deja ai semnalul (n=2, +63%). Confirmă-l |
+**6** | **ROI pe oră de muncă** | long 35 min ≈ **100 views/h** · Shorts ≈ **1.482 views/h** · Short bun ≈ **3.200 views/h** |
+
+**⇒ Strategia corectă, într-o propoziție:**
+> **Shorts ca să te găsească oameni. Long ca să iei ore. 2 pe săptămână, nu 1 la 10 zile.**
+
+---
 
 ---
 
