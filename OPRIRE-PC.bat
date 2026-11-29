@@ -136,12 +136,13 @@ param(
     [switch]$Test
 )
 
-$cfgVersiune = 'v14'
+$cfgVersiune = 'v15'
 $ErrorActionPreference = 'SilentlyContinue'
 
 $cfgTask     = 'OprirePC-Nou'
 $cfgIdleMin  = 30
 $cfgGratie   = 20
+$cfgMaxOre  = 2      # REGULA C: dupa 2 ore fara tine, opreste CHIAR DACA ruleaza ceva
 $cfgSunetPrag = 0.008
 $cfgNetMinMB = 2.5
 $cfgCpuPrag  = 35
@@ -622,6 +623,12 @@ if ($Ajutor) {
     Zice ''
     Zice '     f) Toate au trecut -> opreste, dar cu 20 de secunde de ragaz.'
     Zice ''
+    Zice '  2b. REGULA CELOR 2 ORE - bate tot ce e mai sus.'
+    Zice '     Daca nu ai atins mouse-ul sau tastatura de 2 ORE, opreste.'
+    Zice '     CHIAR DACA ruleaza un film, muzica, YouTube, un joc sau'
+    Zice '     orice altceva. Nu conteaza ce e pe ecran, conteaza ca nu'
+    Zice '     esti acolo. Daca misti o data, cronometrul o ia de la zero.'
+    Zice ''
     Zice '  3. CAT DE MULT CONSUMA.'
     Zice '     Aproape nimic. Sta cu 0% procesor si 0 MB memorie.'
     Zice '     Se trezeste 8 secunde la fiecare 5 minute, doar cand esti'
@@ -647,7 +654,7 @@ if ($Ajutor) {
     Zice ''
     Zice '  7. CE NU FACE.'
     Zice '     - nu afiseaza fereastra (ruleaza ascuns)'
-    Zice '     - nu are regula de "2 ore de film si gata" (asta te oprea)'
+    Zice '     - NU are regula de "2 ore si gata"? BA DA, o are (vezi mai sus)'
     Zice '     - nu opreste dupa ce PC-ul a adormit'
     Zice '     - nu opreste daca nu poate citi mouse-ul (siguranta)'
     Zice ''
@@ -740,6 +747,9 @@ if ($stVreaStare) {
         }
     } catch { }
     Zice ('   somn Windows     : {0}' -f $stSomn)
+    if ($stInactiv -ge 0) {
+        Zice ('   regula 2 ore    : {0:N2} h din {1} h fara sa atingi nimic' -f ($stInactiv / 3600), $cfgMaxOre)
+    }
     if ($stSomnMin -ge 0 -and $stSomnMin -gt 0 -and $stSomnMin -le ($cfgIdleMin + 5)) {
         Zice ('   [!] ATENTIE: Windows adoarme la {0} min, INAINTE sa apuc eu ({1} min). PC-ul va sta in sleep.' -f [int]$stSomnMin, $cfgIdleMin)
         Zice '       Ruleaza din nou instalarea (alegerea 1) ca sa-l opresc.'
@@ -770,6 +780,33 @@ if ($stVreaStare) {
 $stInactiv = CalcInactivSec
 if ($stInactiv -lt 0) { ScrieLog 'sar: senzorul de mouse nu merge'; exit 0 }
 $stMinute = [math]::Round($stInactiv / 60, 1)
+
+# ============ REGULA C: 2 ORE FARA SA ATINGI NIMIC = OPRIRE, ORICE AR RULA ============
+# Simplu: senzorul Windows stie EXACT de cate secunde nu ai atins mouse-ul sau
+# tastatura. Daca au trecut 2 ore, opresc - chiar daca pe ecran ruleaza un film,
+# muzica, YouTube sau orice altceva. Nu ma intereseaza ce se intampla pe ecran,
+# ma intereseaza ca TU nu esti acolo.
+# Daca te misti o data, senzorul o ia de la zero automat. Nu am nevoie de fisiere.
+if ($stInactiv -ge ($cfgMaxOre * 3600)) {
+    ScrieLog ('REGULA C: {0:N1} ore fara sa atingi nimic -> OPRIRE (desi poate ruleaza ceva)' -f ($stInactiv / 3600))
+    New-Item -ItemType File -Path $cfgMarcaj -Force | Out-Null
+    & shutdown.exe /s /f /t $cfgGratie
+    $calcStart = Get-Date
+    while (((Get-Date) - $calcStart).TotalSeconds -lt ($cfgGratie - 4)) {
+        Start-Sleep -Milliseconds 500
+        $calcAcum = CalcInactivSec
+        if ($calcAcum -ge 0 -and $calcAcum -lt 1.0) {
+            & shutdown.exe /a 2>$null
+            Remove-Item -LiteralPath $cfgMarcaj -Force -ErrorAction SilentlyContinue
+            ScrieLog 'REGULA C: anulat - ai atins calculatorul'
+            exit 0
+        }
+    }
+    ScrieLog 'REGULA C: SE OPRIRE ACUM'
+    & shutdown.exe /s /f /t 0 2>$null
+    exit 0
+}
+# =======================================================================================
 
 if ($stInactiv -lt ($cfgIdleMin * 60)) {
     # daca chiar era o numaratoare pornita de mine, o anulez.
