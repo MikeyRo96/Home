@@ -4,6 +4,7 @@
 
 | # | Fișier | Ce e | Mărime |
 |---|---|---|---|
+**00** | **`TOT-DE-PE-INTERNET.md`** | ⭐⭐ **TOT.** Tabel ultra pe 12 categorii + lifehack-uri + toate grupurile cu link + canale + capcane | 30 KB |
 **0** | **`TABEL-MARE.md`** | ⭐ **TOT pe scurt.** 25 secțiuni, fiecare cu verdict și sursă: titlu, thumbnail, tags, capitole, lungime, bifa, ștergere, Shorts, mituri | 15 KB |
 **1** | **`PLAN-CANAL-NOU.md`** | ⭐ **ce aș testa.** 90 de zile, ordinea testelor, toate grupurile cu link | 17 KB |
 **1b** | **`PRIVAT-SI-PROGRAMAT.md`** | ⭐ **privat / unlisted / programat / premieră** — care dă mai mult. + cum îți confirmi testele | 14 KB |
